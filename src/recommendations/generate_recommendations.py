@@ -148,7 +148,8 @@ def generate_recommendations(customer_data):
                 score,
                 (
                     "The average balance is at least 30,000 and the latest "
-                    "balance is above it, so savings may be worth reviewing."
+                    "balance is above the average balance, so savings may be "
+                    "worth reviewing."
                 ),
             )
 

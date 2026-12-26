@@ -28,45 +28,45 @@ RECOMMENDATION_FILE = (
 MODEL_EVALUATION = [
     {
         "cluster_count": 2,
-        "inertia": 45918.6764,
-        "silhouette_score": 0.2665,
-        "davies_bouldin_score": 1.4649,
+        "inertia": 43382.5712,
+        "silhouette_score": 0.2697,
+        "davies_bouldin_score": 1.4371,
     },
     {
         "cluster_count": 3,
-        "inertia": 40234.7857,
-        "silhouette_score": 0.2290,
-        "davies_bouldin_score": 1.8095,
+        "inertia": 37795.196,
+        "silhouette_score": 0.2874,
+        "davies_bouldin_score": 1.1871,
     },
     {
         "cluster_count": 4,
-        "inertia": 35121.9422,
-        "silhouette_score": 0.2271,
-        "davies_bouldin_score": 1.5786,
+        "inertia": 33038.4098,
+        "silhouette_score": 0.227,
+        "davies_bouldin_score": 1.6628,
     },
     {
         "cluster_count": 5,
-        "inertia": 31240.2805,
-        "silhouette_score": 0.2438,
-        "davies_bouldin_score": 1.4554,
+        "inertia": 29063.2834,
+        "silhouette_score": 0.2447,
+        "davies_bouldin_score": 1.4845,
     },
     {
         "cluster_count": 6,
-        "inertia": 28436.1181,
-        "silhouette_score": 0.2451,
-        "davies_bouldin_score": 1.5098,
+        "inertia": 26063.6111,
+        "silhouette_score": 0.2627,
+        "davies_bouldin_score": 1.4217,
     },
     {
         "cluster_count": 7,
-        "inertia": 26361.9944,
-        "silhouette_score": 0.2381,
-        "davies_bouldin_score": 1.4293,
+        "inertia": 24057.8029,
+        "silhouette_score": 0.2452,
+        "davies_bouldin_score": 1.395,
     },
     {
         "cluster_count": 8,
-        "inertia": 24886.0813,
-        "silhouette_score": 0.2445,
-        "davies_bouldin_score": 1.4099,
+        "inertia": 22767.7209,
+        "silhouette_score": 0.247,
+        "davies_bouldin_score": 1.357,
     },
 ]
 
@@ -843,25 +843,19 @@ class BankingAnalyticsTools:
         """Return the documented cluster evaluation results."""
 
         return {
-            "selected_cluster_count": 5,
+            "selected_cluster_count": 3,
             "selected_model_version": "kmeans_v1",
             "selected_metrics": {
-                "inertia": 31240.2805,
-                "silhouette_score": 0.2438,
-                "davies_bouldin_score": 1.4554,
+                "inertia": 37795.196,
+                "silhouette_score": 0.2874,
+                "davies_bouldin_score": 1.1871,
             },
             "candidate_results": MODEL_EVALUATION,
             "selection_reason": (
-                "Five clusters were selected as a "
-                "practical balance among compactness, "
-                "separation, segment size, business "
-                "interpretability, behavioral "
-                "differentiation, and recommendation "
-                "usefulness."
+                "Three clusters had the best silhouette and Davies-Bouldin scores of the tested counts (2 to 8). The groups still overlap and the largest is broad."
             ),
             "interpretation": (
-                "The final selection was not based on "
-                "optimizing only one evaluation metric."
+                "Better scores do not prove business value."
             ),
             "source": (
                 "data/processed/segmentation/"

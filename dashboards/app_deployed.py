@@ -24,11 +24,9 @@ st.set_page_config(
 
 
 SEGMENT_COLORS = {
-    "High-Value Multi-Product": "#2F80ED",
-    "Everyday Cash-Focused": "#56CCF2",
-    "Mature Transfer-Focused": "#27AE60",
-    "High-Flow Financially Volatile": "#F2994A",
-    "Low-Engagement Dormant": "#EB5757",
+    "Regular Active": "#2F80ED",
+    "Low Activity": "#EB5757",
+    "Older Transfer Users": "#27AE60",
 }
 
 
@@ -1304,28 +1302,27 @@ def build_model_insights(customers):
 
     evaluation = pd.DataFrame(
         {
-            "Clusters": [2, 3, 4, 5, 6],
-            "Inertia": [45918.68, 40234.79, 35121.94, 31240.28, 28436.12],
-            "Silhouette Score": [0.2665, 0.2290, 0.2271, 0.2438, 0.2451],
-            "Davies-Bouldin Index": [1.4649, 1.8095, 1.5786, 1.4554, 1.5098],
+            "Clusters": [2, 3, 4, 5, 6, 7, 8],
+            "Inertia": [43382.57, 37795.20, 33038.41, 29063.28, 26063.61, 24057.80, 22767.72],
+            "Silhouette Score": [0.2697, 0.2874, 0.2270, 0.2447, 0.2627, 0.2452, 0.2470],
+            "Davies-Bouldin Index": [1.4371, 1.1871, 1.6628, 1.4845, 1.4217, 1.3950, 1.3570],
         }
     )
 
-    selected_model = evaluation.loc[evaluation["Clusters"] == 5].iloc[0]
+    selected_model = evaluation.loc[evaluation["Clusters"] == 3].iloc[0]
     segment_sizes = customers.groupby("segment_name")["customer_id"].nunique()
 
     metric_columns = st.columns(5)
-    metric_columns[0].metric("Selected Clusters", "5")
+    metric_columns[0].metric("Selected Clusters", "3")
     metric_columns[1].metric("Customers Scored", f"{customers['customer_id'].nunique():,}")
-    metric_columns[2].metric("Features", "14")
+    metric_columns[2].metric("Features", "13")
     metric_columns[3].metric("Silhouette Score", f"{selected_model['Silhouette Score']:.4f}")
     metric_columns[4].metric("Davies-Bouldin", f"{selected_model['Davies-Bouldin Index']:.4f}")
 
     st.info(
-        "**Why five clusters?** The five-cluster solution provides useful "
-        "business differentiation while maintaining competitive separation. "
-        "Although k=2 has the highest silhouette score, it creates segments "
-        "that are too broad for meaningful product and engagement strategies."
+        "**Why three clusters?** Of 2 to 8 clusters tested, three scored best "
+        "on both silhouette and Davies-Bouldin. The groups still overlap, "
+        "and the largest group is broad."
     )
 
     inertia_column, quality_column = st.columns(2, gap="large")
@@ -1343,7 +1340,7 @@ def build_model_insights(customers):
             .properties(height=340)
         )
         selected_point = (
-            alt.Chart(evaluation.loc[evaluation["Clusters"] == 5])
+            alt.Chart(evaluation.loc[evaluation["Clusters"] == 3])
             .mark_point(color="#F2994A", filled=True, size=230)
             .encode(x="Clusters:O", y="Inertia:Q")
         )
@@ -1435,16 +1432,15 @@ def build_model_insights(customers):
         feature_groups = pd.DataFrame(
             {
                 "Feature Group": [
-                    "Engagement", "Transaction Value", "Cash Flow",
-                    "Balance", "Channel Behavior", "Product Ownership",
+                    "Engagement", "Transaction Value",
+                    "Balance", "Channel Behavior", "Customer Profile",
                 ],
                 "Examples": [
                     "Recency, frequency and account tenure",
                     "Transaction volume and average amount",
-                    "Credits, debits and net cash flow",
                     "Average, latest and negative balances",
                     "Cash, card and transfer activity",
-                    "Cards, loans and scheduled payments",
+                    "Customer age",
                 ],
             }
         )
@@ -1454,7 +1450,7 @@ def build_model_insights(customers):
         st.subheader("Evaluation Results")
         evaluation_display = evaluation.copy()
         evaluation_display["Selected"] = evaluation_display["Clusters"].map(
-            lambda value: "✓" if value == 5 else ""
+            lambda value: "✓" if value == 3 else ""
         )
         st.dataframe(evaluation_display, use_container_width=True, hide_index=True)
 

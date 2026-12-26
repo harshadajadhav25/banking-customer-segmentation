@@ -11,7 +11,7 @@ from src.rag.answer_generator import generate_grounded_answer
 
 
 EXAMPLE_QUESTIONS = [
-    "Why were five customer segments selected?",
+    "Why were three customer segments selected?",
     (
         "Why was Customer 25 recommended "
         "Overdraft Protection?"

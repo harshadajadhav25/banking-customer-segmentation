@@ -2,7 +2,7 @@
 
 ## Model Overview
 
-The Banking Customer Segmentation and Product Recommendation Platform uses K-Means clustering to group customers with similar historical banking behavior. The model creates five customer segments from behavioral, transactional, balance, cash-flow, and transaction-channel features.
+The Banking Customer Segmentation and Product Recommendation Platform uses K-Means clustering to group customers with similar historical banking behavior. The model creates three customer segments from behavioral, transactional, balance, and transaction-channel features.
 
 The model is an unsupervised learning model. It does not predict a target variable and does not assign customers to known classes.
 
@@ -12,9 +12,9 @@ The model is an unsupervised learning model. It does not predict a target variab
 |---|---|
 | Model type | K-Means clustering |
 | Model version | `kmeans_v1` |
-| Number of clusters | 5 |
+| Number of clusters | 3 |
 | Number of customers | 4,500 |
-| Number of clustering features | 14 |
+| Number of clustering features | 13 |
 | Random state | 42 |
 | K-Means initializations | 20 |
 | Preprocessing | Outlier capping and Yeo-Johnson transformation with standardization |
@@ -45,7 +45,7 @@ analytics.mart_customer_segmentation_features
 
 ## Clustering Features
 
-The model uses these 14 features:
+The model uses these 13 features:
 
 1. `customer_age_at_snapshot` - Customer age as of the historical snapshot.
 2. `account_tenure_months` - Months between account opening and the snapshot date.
@@ -53,14 +53,13 @@ The model uses these 14 features:
 4. `average_monthly_transaction_count` - Transaction count divided by active-month count.
 5. `average_monthly_transaction_volume` - Total transaction volume divided by active-month count.
 6. `average_transaction_amount` - Average monetary amount per transaction.
-7. `net_cash_flow` - Total credited amount minus total debited amount.
-8. `average_balance` - Average recorded account balance.
-9. `latest_balance` - Balance associated with the latest available transaction.
-10. `negative_balance_percentage` - Percentage of records associated with a negative balance.
-11. `card_withdrawal_count` - Number of card-based cash withdrawals.
-12. `cash_deposit_count` - Number of cash-deposit transactions.
-13. `incoming_transfer_count` - Number of incoming transfers.
-14. `outgoing_transfer_count` - Number of outgoing transfers.
+7. `average_balance` - Average recorded account balance.
+8. `latest_balance` - Balance associated with the latest available transaction.
+9. `negative_balance_percentage` - Percentage of records associated with a negative balance.
+10. `card_withdrawal_count` - Number of card-based cash withdrawals.
+11. `cash_deposit_count` - Number of cash-deposit transactions.
+12. `incoming_transfer_count` - Number of incoming transfers.
+13. `outgoing_transfer_count` - Number of outgoing transfers.
 
 ## Excluded Product Features
 
@@ -118,13 +117,13 @@ The pipeline evaluates candidate cluster counts from `k=2` through `k=8` using i
 
 | Clusters | Inertia | Silhouette Score | Davies-Bouldin Score |
 |---:|---:|---:|---:|
-| 2 | 45,918.68 | 0.2665 | 1.4649 |
-| 3 | 40,234.79 | 0.2290 | 1.8095 |
-| 4 | 35,121.94 | 0.2271 | 1.5786 |
-| 5 | 31,240.28 | 0.2438 | 1.4554 |
-| 6 | 28,436.12 | 0.2451 | 1.5098 |
-| 7 | 26,361.99 | 0.2381 | 1.4293 |
-| 8 | 24,886.08 | 0.2445 | 1.4099 |
+| 2 | 43,382.57 | 0.2697 | 1.4371 |
+| 3 | 37,795.20 | 0.2874 | 1.1871 |
+| 4 | 33,038.41 | 0.2270 | 1.6628 |
+| 5 | 29,063.28 | 0.2447 | 1.4845 |
+| 6 | 26,063.61 | 0.2627 | 1.4217 |
+| 7 | 24,057.80 | 0.2452 | 1.3950 |
+| 8 | 22,767.72 | 0.2470 | 1.3570 |
 
 The complete results are stored at:
 
@@ -140,76 +139,39 @@ Inertia is the total squared distance between customers and their cluster centro
 
 ### Silhouette Score
 
-The silhouette score compares similarity within a cluster with separation from other clusters. Higher is generally better. The highest tested value is 0.2665 for `k=2`, but two clusters are too broad for the project's behavioral and recommendation analysis.
+The silhouette score compares similarity within a cluster with separation from other clusters. Higher is generally better. The highest tested value is 0.2874 for `k=3`.
 
 ### Davies-Bouldin Score
 
-The Davies-Bouldin score measures within-cluster similarity and separation between clusters. Lower is generally better. The lowest tested value is 1.4099 for `k=8`, but eight clusters increase fragmentation and interpretation complexity.
+The Davies-Bouldin score measures within-cluster similarity and separation between clusters. Lower is generally better. The lowest tested value is 1.1871 for `k=3`.
 
 ## Final Model Selection
 
-The selected model uses five clusters:
+The selected model uses three clusters:
 
 ```text
-Inertia: 31,240.28
-Silhouette score: 0.2438
-Davies-Bouldin score: 1.4554
+Inertia: 37,795.20
+Silhouette score: 0.2874
+Davies-Bouldin score: 1.1871
 ```
 
-Five clusters were selected as a practical balance among compactness, separation, segment size, interpretability, behavioral differentiation, and recommendation usefulness. Selection was not based on optimizing only one metric.
+Three clusters had the best silhouette and Davies-Bouldin scores of the tested counts (2 to 8). The groups still overlap and the largest is broad.
+
+`net_cash_flow` was removed from the features because it nearly duplicated `latest_balance`.
 
 ## Final Customer Segments
 
-### Cluster 0: High-Value Multi-Product
+### Cluster 0: Regular Active
 
-Highly active customers with high balances, transaction volume, and strong post-training product-ownership rates.
+2,975 customers (66.11%). Active customers mainly using cash deposits and outgoing transfers. A broad group with mixed balances.
 
-```text
-1,464 customers
-32.53% of the portfolio
-```
+### Cluster 1: Low Activity
 
-Product ownership supports the business label after clustering and is not a training feature.
+183 customers (4.07%). Fewer transactions and a longer time since the last one.
 
-### Cluster 1: Everyday Cash-Focused
+### Cluster 2: Older Transfer Users
 
-Regular customers with moderate balances and transaction activity, strong cash-deposit behavior, and comparatively limited card or loan ownership.
-
-```text
-1,409 customers
-31.31% of the portfolio
-```
-
-### Cluster 2: Mature Transfer-Focused
-
-Older customers with lower transaction values whose activity is concentrated primarily in account transfers.
-
-```text
-1,188 customers
-26.40% of the portfolio
-```
-
-### Cluster 3: High-Flow Financially Volatile
-
-Customers with high transaction volume and cash flow but elevated historical negative-balance activity.
-
-```text
-260 customers
-5.78% of the portfolio
-```
-
-The word volatile describes historical balance and transaction patterns. It is not a credit-risk, fraud, or financial-distress classification.
-
-### Cluster 4: Low-Engagement Dormant
-
-Customers with low transaction frequency, longer inactivity, and limited post-training recurring-payment and product engagement.
-
-```text
-179 customers
-3.98% of the portfolio
-```
-
-The model does not determine why a customer has limited activity.
+1,342 customers (29.82%). Older on average, with frequent transfers and smaller amounts. Age strongly separates this group.
 
 ## Cluster Profiles
 
