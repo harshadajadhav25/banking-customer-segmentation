@@ -23,6 +23,8 @@ typed_transactions as (
                 then 'Credit'
             when 'VYDAJ'
                 then 'Debit'
+            when 'VYBER'
+                then 'Debit'
             else 'Unknown'
         end as transaction_type,
 
@@ -51,6 +53,8 @@ typed_transactions as (
             when 'PRIJEM'
                 then amount::numeric(14, 2)
             when 'VYDAJ'
+                then -amount::numeric(14, 2)
+            when 'VYBER'
                 then -amount::numeric(14, 2)
             else null
         end as signed_amount,
@@ -100,7 +104,7 @@ typed_transactions as (
         end as is_credit,
 
         case
-            when trim(type) = 'VYDAJ'
+            when trim(type) in ('VYDAJ', 'VYBER')
                 then true
             else false
         end as is_debit,
