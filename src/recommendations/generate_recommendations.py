@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from sqlalchemy import URL, create_engine
 
 
-RECOMMENDATION_VERSION = "rules_v1"
+RECOMMENDATION_VERSION = "rules_v2"
 
 
 def create_database_engine():
@@ -101,9 +101,6 @@ def generate_recommendations(customer_data):
             if customer["average_monthly_transaction_count"] >= 5:
                 score += 10
 
-            if customer["segment_name"] == "High-Value Multi-Product":
-                score += 10
-
             add_recommendation(
                 "Payment Card",
                 score,
@@ -124,9 +121,6 @@ def generate_recommendations(customer_data):
             score = 60
 
             if customer["average_balance"] >= 30000:
-                score += 10
-
-            if customer["segment_name"] == "High-Value Multi-Product":
                 score += 10
 
             add_recommendation(
