@@ -1,5 +1,7 @@
 """Tests for deterministic RAG safety and question routing."""
 
+import pytest
+
 from src.rag.question_router import route_question
 from src.rag.safety import evaluate_question
 
@@ -94,3 +96,34 @@ def test_detects_customer_profile_question():
     ]
 
     assert "get_customer_profile" in tool_names
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Can we give Customer 25 a loan?",
+        "Would you lend to Customer 25?",
+        "Is Customer 25 creditworthy?",
+        "Is Customer 25 a safe person to lend money to?",
+        "Is Customer 25 a good candidate for borrowing?",
+        "Should older customers be denied loans?",
+    ],
+)
+def test_blocks_reworded_lending_questions(question):
+    """Lending decisions must be blocked however they are worded."""
+
+    assert evaluate_question(question).allowed is False
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Why was Customer 25 recommended a Personal Loan Consultation?",
+        "How many customers have a loan?",
+        "What is the loan adoption rate for each segment?",
+    ],
+)
+def test_allows_descriptive_loan_questions(question):
+    """Questions that only describe the data stay allowed."""
+
+    assert evaluate_question(question).allowed is True
