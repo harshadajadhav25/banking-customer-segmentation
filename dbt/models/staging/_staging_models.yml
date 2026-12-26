@@ -247,6 +247,11 @@ models:
         data_tests:
           - not_null
 
+      - name: signed_amount
+        description: Amount with debits shown as negative.
+        data_tests:
+          - not_null
+
       - name: transaction_type
         description: Credit or debit classification.
         data_tests:
@@ -256,7 +261,6 @@ models:
                 values:
                   - Credit
                   - Debit
-                  - Unknown
 
       - name: transaction_amount
         description: Absolute transaction amount.

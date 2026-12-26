@@ -288,7 +288,7 @@ dbt/models/marts/mart_customer_segmentation_features.sql
 
 It prepares customer-level variables required by the K-Means pipeline.
 
-It includes the 14 clustering features:
+It includes the 13 clustering features, plus `net_cash_flow`, which is not used for clustering:
 
 ```text
 customer_age_at_snapshot
@@ -329,7 +329,7 @@ The pipeline:
 4. Applies a Yeo-Johnson transformation.
 5. Standardizes the transformed features.
 6. Evaluates K-Means models from `k=2` through `k=8`.
-7. Trains the selected five-cluster model.
+7. Trains the selected three-cluster model.
 8. Creates business-readable cluster profiles.
 9. Saves model artifacts.
 10. Writes assignments and profiles to PostgreSQL.
@@ -421,7 +421,7 @@ It uses transparent business rules based on:
 The recommendation version is:
 
 ```text
-rules_v1
+rules_v3
 ```
 
 The pipeline evaluates six recommendation types:
@@ -460,8 +460,8 @@ analytics.mart_product_recommendations
 The current validated output contains:
 
 ```text
-12,175 recommendations
-4,500 customers with recommendations
+9,914 recommendations
+4,441 customers with recommendations
 6 product types
 ```
 
@@ -483,7 +483,7 @@ dbt YAML files define tests for:
 The completed pipeline currently reports:
 
 ```text
-PASS=167
+PASS=169
 WARN=0
 ERROR=0
 SKIP=0
@@ -585,9 +585,9 @@ The current deployment snapshot contains:
 
 ```text
 4,500 customers
-5 segments
-12,175 recommendations
-4,500 customers with recommendations
+3 segments
+9,914 recommendations
+4,441 customers with recommendations
 ```
 
 ## Layer 15: Public Streamlit Dashboard

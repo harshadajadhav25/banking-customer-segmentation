@@ -298,10 +298,10 @@ Date representing the point in time at which customer features were calculated. 
 
 ### `cluster_id`
 
-Numeric cluster assigned by the K-Means model. The model currently produces five cluster identifiers:
+Numeric cluster assigned by the K-Means model. The model currently produces three cluster identifiers:
 
 ```text
-0, 1, 2, 3, 4
+0, 1, 2
 ```
 
 The numeric identifier has no inherent ranking or business meaning.
@@ -310,11 +310,9 @@ The numeric identifier has no inherent ranking or business meaning.
 
 Business-readable name mapped to the numeric cluster. Current segment names are:
 
-- High-Value Multi-Product.
-- Everyday Cash-Focused.
-- Mature Transfer-Focused.
-- High-Flow Financially Volatile.
-- Low-Engagement Dormant.
+- Regular Active (cluster 0).
+- Low Activity (cluster 1).
+- Older Transfer Users (cluster 2).
 
 ### `segment_description`
 
@@ -389,7 +387,7 @@ Human-readable explanation of the historical conditions that triggered the recom
 
 ### `recommendation_version`
 
-Version of the business-rule implementation used to generate the recommendation. The current version is `rules_v1`.
+Version of the business-rule implementation used to generate the recommendation. The current version is `rules_v3`.
 
 ### `generated_at`
 

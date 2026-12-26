@@ -4,7 +4,7 @@
 
 This document explains the transparent business rules used by the Banking Customer Segmentation and Product Recommendation Platform.
 
-The recommendation engine is implemented in `src/recommendations/generate_recommendations.py`. The current recommendation version is `rules_v1`.
+The recommendation engine is implemented in `src/recommendations/generate_recommendations.py`. The current recommendation version is `rules_v3`.
 
 The engine generates product suggestions from historical account behavior, customer-segment assignments, account balances, cash flow, activity, and existing product ownership.
 
@@ -44,7 +44,7 @@ For every customer, the engine:
 5. Keeps a maximum of three recommendations per customer.
 6. Assigns ranks starting with rank 1.
 7. Stores the recommendation version and snapshot date.
-8. Validates coverage, uniqueness, scores, and ranks.
+8. Reports coverage and validates uniqueness, scores, and ranks.
 9. Saves the results to a CSV file and PostgreSQL.
 
 A higher recommendation score indicates that more of the rule's supporting conditions were satisfied. It is not a probability that the customer will purchase or qualify for the product.
@@ -69,13 +69,7 @@ Add 10 points when:
 average_monthly_transaction_count >= 5
 ```
 
-Add another 10 points when:
-
-```text
-segment_name == "High-Value Multi-Product"
-```
-
-Possible scores are 70, 80, or 90.
+Possible scores are 70 or 80.
 
 ### Recommendation Reason
 
@@ -115,13 +109,7 @@ Add 10 points when:
 average_balance >= 30000
 ```
 
-Add another 10 points when:
-
-```text
-segment_name == "High-Value Multi-Product"
-```
-
-Possible scores are 60, 70, or 80.
+Possible scores are 60 or 70.
 
 ### Recommendation Reason
 
@@ -143,38 +131,22 @@ It must never be described as:
 
 ### Required Conditions
 
-A Savings Account recommendation is generated when both conditions are true:
-
 ```text
-net_cash_flow > 0
-latest_balance > 0
+average_balance >= 30000
+latest_balance > average_balance
 ```
 
 ### Score Calculation
 
-The starting score is 55.
-
-Add 15 points when:
-
-```text
-average_balance >= 30000
-```
-
-Add 10 points when:
-
-```text
-net_cash_flow >= 50000
-```
-
-Possible scores are 55, 65, 70, or 80.
+The starting score is 70. Add 10 points when `net_cash_flow >= 50000`. Possible scores are 70 or 80.
 
 ### Recommendation Reason
 
-Positive cash flow and account balances indicate an opportunity to move available funds into savings.
+The average balance is at least 30,000 and the latest balance is above the average balance, so savings may be worth reviewing. The latest balance is compared with the customer's own average balance, not with 30,000.
 
 ### Interpretation
 
-This recommendation identifies a potential savings opportunity from positive historical cash flow and balances. The rule does not determine how much a customer should save and does not provide financial advice.
+The 30,000 limit is a business assumption. It has not been tested against real outcomes. This is not financial advice.
 
 ## Overdraft Protection
 
@@ -307,33 +279,28 @@ The rule-evaluation order is:
 
 ## Current Recommendation Output
 
-The current validated output contains:
-
 ```text
-12,175 recommendations
-4,500 customers with recommendations
-6 product types
+9,914 recommendations
+4,441 customers with recommendations
+59 customers without recommendations
 Maximum of 3 recommendations per customer
 ```
 
-Current recommendation counts by product are:
-
 | Recommended Product | Recommendation Count |
 |---|---:|
-| Savings Account | 4,452 |
-| Payment Card | 3,607 |
-| Personal Loan Consultation | 3,566 |
+| Payment Card | 3,608 |
+| Personal Loan Consultation | 3,584 |
+| Savings Account | 1,913 |
+| Automatic Payment Setup | 446 |
 | Overdraft Protection | 287 |
-| Automatic Payment Setup | 188 |
-| Account Re-Engagement Review | 75 |
+| Account Re-Engagement Review | 76 |
 
-These counts represent the current dataset and recommendation version. They may change when source data, customer features, segments, or business rules change.
+Payment Card and Personal Loan Consultation reach most customers, so they are not narrowly targeted.
 
 ## Validation Rules
 
 Before the results are saved, the pipeline validates:
 
-- Every input customer has at least one retained recommendation.
 - No duplicate customer-product combinations exist.
 - Recommendation scores are between 0 and 100.
 - Recommendation ranks are between 1 and 3.
@@ -342,7 +309,7 @@ Before the results are saved, the pipeline validates:
 The current validated output has:
 
 ```text
-Customers without recommendations: 0
+Customers without recommendations: 59 (allowed)
 Duplicate customer-product pairs: 0
 Invalid scores: 0
 Invalid ranks: 0

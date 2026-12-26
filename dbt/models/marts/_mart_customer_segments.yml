@@ -25,7 +25,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: [0, 1, 2, 3, 4]
+                values: [0, 1, 2]
                 quote: false
 
       - name: segment_name

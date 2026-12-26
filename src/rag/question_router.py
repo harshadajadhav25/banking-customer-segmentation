@@ -7,43 +7,17 @@ from dataclasses import asdict, dataclass, field
 
 
 SEGMENT_ALIASES = {
-    "High-Value Multi-Product": [
-        "high-value multi-product",
-        "high value multi product",
-        "high-value",
-        "high value",
-        "multi-product",
-        "multi product",
+    "Regular Active": [
+        "regular active",
     ],
-    "Everyday Cash-Focused": [
-        "everyday cash-focused",
-        "everyday cash focused",
-        "everyday cash",
-        "cash-focused",
-        "cash focused",
+    "Low Activity": [
+        "low activity",
+        "low-activity",
     ],
-    "Mature Transfer-Focused": [
-        "mature transfer-focused",
-        "mature transfer focused",
-        "mature transfer",
-        "transfer-focused",
-        "transfer focused",
-    ],
-    "High-Flow Financially Volatile": [
-        "high-flow financially volatile",
-        "high flow financially volatile",
-        "high-flow",
-        "high flow",
-        "financially volatile",
-        "volatile segment",
-    ],
-    "Low-Engagement Dormant": [
-        "low-engagement dormant",
-        "low engagement dormant",
-        "low-engagement",
-        "low engagement",
-        "dormant segment",
-        "dormant",
+    "Older Transfer Users": [
+        "older transfer users",
+        "older transfer",
+        "transfer users",
     ],
 }
 
@@ -93,8 +67,8 @@ MODEL_TERMS = {
     "davies-bouldin",
     "davies bouldin",
     "inertia",
-    "why five clusters",
-    "why 5 clusters",
+    "why three clusters",
+    "why 3 clusters",
     "selected clusters",
     "cluster count",
     "k-means evaluation",

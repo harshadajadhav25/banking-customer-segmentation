@@ -287,38 +287,34 @@ data_dictionary_063_c7a5b6bc8ed2,data_dictionary.md,Banking Customer Analytics D
 Section: Banking Customer Analytics Data Dictionary > Snapshot Field > `snapshot_date`
 
 Date representing the point in time at which customer features were calculated. All recency, age, and tenure measures must be interpreted relative to this date.",160,25
-data_dictionary_064_d2248069330d,data_dictionary.md,Banking Customer Analytics Data Dictionary,Banking Customer Analytics Data Dictionary > Segmentation Fields > `cluster_id`,64,1,"Numeric cluster assigned by the K-Means model. The model currently produces five cluster identifiers:
+data_dictionary_064_d1208ece473c,data_dictionary.md,Banking Customer Analytics Data Dictionary,Banking Customer Analytics Data Dictionary > Segmentation Fields > `cluster_id`,64,1,"Numeric cluster assigned by the K-Means model. The model currently produces three cluster identifiers:
 
 ```text
-0, 1, 2, 3, 4
+0, 1, 2
 ```
 
 The numeric identifier has no inherent ranking or business meaning.","Document: Banking Customer Analytics Data Dictionary
 Section: Banking Customer Analytics Data Dictionary > Segmentation Fields > `cluster_id`
 
-Numeric cluster assigned by the K-Means model. The model currently produces five cluster identifiers:
+Numeric cluster assigned by the K-Means model. The model currently produces three cluster identifiers:
 
 ```text
-0, 1, 2, 3, 4
+0, 1, 2
 ```
 
-The numeric identifier has no inherent ranking or business meaning.",197,31
-data_dictionary_065_2f1521c80a1f,data_dictionary.md,Banking Customer Analytics Data Dictionary,Banking Customer Analytics Data Dictionary > Segmentation Fields > `segment_name`,65,1,"Business-readable name mapped to the numeric cluster. Current segment names are:
+The numeric identifier has no inherent ranking or business meaning.",192,29
+data_dictionary_065_9902cb9022a3,data_dictionary.md,Banking Customer Analytics Data Dictionary,Banking Customer Analytics Data Dictionary > Segmentation Fields > `segment_name`,65,1,"Business-readable name mapped to the numeric cluster. Current segment names are:
 
-- High-Value Multi-Product.
-- Everyday Cash-Focused.
-- Mature Transfer-Focused.
-- High-Flow Financially Volatile.
-- Low-Engagement Dormant.","Document: Banking Customer Analytics Data Dictionary
+- Regular Active (cluster 0).
+- Low Activity (cluster 1).
+- Older Transfer Users (cluster 2).","Document: Banking Customer Analytics Data Dictionary
 Section: Banking Customer Analytics Data Dictionary > Segmentation Fields > `segment_name`
 
 Business-readable name mapped to the numeric cluster. Current segment names are:
 
-- High-Value Multi-Product.
-- Everyday Cash-Focused.
-- Mature Transfer-Focused.
-- High-Flow Financially Volatile.
-- Low-Engagement Dormant.",221,27
+- Regular Active (cluster 0).
+- Low Activity (cluster 1).
+- Older Transfer Users (cluster 2).",175,27
 data_dictionary_066_80daceaab482,data_dictionary.md,Banking Customer Analytics Data Dictionary,Banking Customer Analytics Data Dictionary > Segmentation Fields > `segment_description`,66,1,"Business-readable explanation of the dominant behavioral patterns associated with the segment.
 
 The description summarizes group-level patterns and is not an exact description of every customer in the cluster.","Document: Banking Customer Analytics Data Dictionary
@@ -413,10 +409,10 @@ data_dictionary_077_15a339e4c623,data_dictionary.md,Banking Customer Analytics D
 Section: Banking Customer Analytics Data Dictionary > Product Recommendation Output Fields > `recommendation_reason`
 
 Human-readable explanation of the historical conditions that triggered the recommendation.",90,10
-data_dictionary_078_ad4d5aaf4599,data_dictionary.md,Banking Customer Analytics Data Dictionary,Banking Customer Analytics Data Dictionary > Product Recommendation Output Fields > `recommendation_version`,78,1,Version of the business-rule implementation used to generate the recommendation. The current version is `rules_v1`.,"Document: Banking Customer Analytics Data Dictionary
+data_dictionary_078_912a93b84705,data_dictionary.md,Banking Customer Analytics Data Dictionary,Banking Customer Analytics Data Dictionary > Product Recommendation Output Fields > `recommendation_version`,78,1,Version of the business-rule implementation used to generate the recommendation. The current version is `rules_v3`.,"Document: Banking Customer Analytics Data Dictionary
 Section: Banking Customer Analytics Data Dictionary > Product Recommendation Output Fields > `recommendation_version`
 
-Version of the business-rule implementation used to generate the recommendation. The current version is `rules_v1`.",115,15
+Version of the business-rule implementation used to generate the recommendation. The current version is `rules_v3`.",115,15
 data_dictionary_079_358fa29d840a,data_dictionary.md,Banking Customer Analytics Data Dictionary,Banking Customer Analytics Data Dictionary > Product Recommendation Output Fields > `generated_at`,79,1,UTC timestamp indicating when the recommendation pipeline generated the output.,"Document: Banking Customer Analytics Data Dictionary
 Section: Banking Customer Analytics Data Dictionary > Product Recommendation Output Fields > `generated_at`
 
@@ -451,21 +447,21 @@ The AI assistant must follow these rules when using the data dictionary:
 10. Do not interpret negative-balance activity as proof of financial distress or credit risk.
 11. Clearly distinguish individual customer values from segment-level summaries.
 12. State when requested information is unavailable from the documented fields.",975,145
-model_card_001_3b93347481d5,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Model Overview,1,1,"The Banking Customer Segmentation and Product Recommendation Platform uses K-Means clustering to group customers with similar historical banking behavior. The model creates five customer segments from behavioral, transactional, balance, cash-flow, and transaction-channel features.
+model_card_001_fc09bdd67b66,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Model Overview,1,1,"The Banking Customer Segmentation and Product Recommendation Platform uses K-Means clustering to group customers with similar historical banking behavior. The model creates three customer segments from behavioral, transactional, balance, and transaction-channel features.
 
 The model is an unsupervised learning model. It does not predict a target variable and does not assign customers to known classes.","Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Model Overview
 
-The Banking Customer Segmentation and Product Recommendation Platform uses K-Means clustering to group customers with similar historical banking behavior. The model creates five customer segments from behavioral, transactional, balance, cash-flow, and transaction-channel features.
+The Banking Customer Segmentation and Product Recommendation Platform uses K-Means clustering to group customers with similar historical banking behavior. The model creates three customer segments from behavioral, transactional, balance, and transaction-channel features.
 
-The model is an unsupervised learning model. It does not predict a target variable and does not assign customers to known classes.",413,55
-model_card_002_548912fd64bc,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Model Identification,2,1,"| Property | Value |
+The model is an unsupervised learning model. It does not predict a target variable and does not assign customers to known classes.",403,54
+model_card_002_0ac66e9507e4,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Model Identification,2,1,"| Property | Value |
 |---|---|
 | Model type | K-Means clustering |
 | Model version | `kmeans_v1` |
-| Number of clusters | 5 |
+| Number of clusters | 3 |
 | Number of customers | 4,500 |
-| Number of clustering features | 14 |
+| Number of clustering features | 13 |
 | Random state | 42 |
 | K-Means initializations | 20 |
 | Preprocessing | Outlier capping and Yeo-Johnson transformation with standardization |
@@ -477,9 +473,9 @@ Section: Customer Segmentation Model Card > Model Identification
 |---|---|
 | Model type | K-Means clustering |
 | Model version | `kmeans_v1` |
-| Number of clusters | 5 |
+| Number of clusters | 3 |
 | Number of customers | 4,500 |
-| Number of clustering features | 14 |
+| Number of clustering features | 13 |
 | Random state | 42 |
 | K-Means initializations | 20 |
 | Preprocessing | Outlier capping and Yeo-Johnson transformation with standardization |
@@ -513,7 +509,7 @@ The model reads one customer-level record per customer from:
 ```text
 analytics.mart_customer_segmentation_features
 ```",119,12
-model_card_007_a290ddcf58ef,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Clustering Features,7,1,"The model uses these 14 features:
+model_card_007_e417e244ecc3,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Clustering Features,7,1,"The model uses these 13 features:
 
 1. `customer_age_at_snapshot` - Customer age as of the historical snapshot.
 2. `account_tenure_months` - Months between account opening and the snapshot date.
@@ -521,17 +517,16 @@ model_card_007_a290ddcf58ef,model_card.md,Customer Segmentation Model Card,Custo
 4. `average_monthly_transaction_count` - Transaction count divided by active-month count.
 5. `average_monthly_transaction_volume` - Total transaction volume divided by active-month count.
 6. `average_transaction_amount` - Average monetary amount per transaction.
-7. `net_cash_flow` - Total credited amount minus total debited amount.
-8. `average_balance` - Average recorded account balance.
-9. `latest_balance` - Balance associated with the latest available transaction.
-10. `negative_balance_percentage` - Percentage of records associated with a negative balance.
-11. `card_withdrawal_count` - Number of card-based cash withdrawals.
-12. `cash_deposit_count` - Number of cash-deposit transactions.
-13. `incoming_transfer_count` - Number of incoming transfers.
-14. `outgoing_transfer_count` - Number of outgoing transfers.","Document: Customer Segmentation Model Card
+7. `average_balance` - Average recorded account balance.
+8. `latest_balance` - Balance associated with the latest available transaction.
+9. `negative_balance_percentage` - Percentage of records associated with a negative balance.
+10. `card_withdrawal_count` - Number of card-based cash withdrawals.
+11. `cash_deposit_count` - Number of cash-deposit transactions.
+12. `incoming_transfer_count` - Number of incoming transfers.
+13. `outgoing_transfer_count` - Number of outgoing transfers.","Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Clustering Features
 
-The model uses these 14 features:
+The model uses these 13 features:
 
 1. `customer_age_at_snapshot` - Customer age as of the historical snapshot.
 2. `account_tenure_months` - Months between account opening and the snapshot date.
@@ -539,14 +534,13 @@ The model uses these 14 features:
 4. `average_monthly_transaction_count` - Transaction count divided by active-month count.
 5. `average_monthly_transaction_volume` - Total transaction volume divided by active-month count.
 6. `average_transaction_amount` - Average monetary amount per transaction.
-7. `net_cash_flow` - Total credited amount minus total debited amount.
-8. `average_balance` - Average recorded account balance.
-9. `latest_balance` - Balance associated with the latest available transaction.
-10. `negative_balance_percentage` - Percentage of records associated with a negative balance.
-11. `card_withdrawal_count` - Number of card-based cash withdrawals.
-12. `cash_deposit_count` - Number of cash-deposit transactions.
-13. `incoming_transfer_count` - Number of incoming transfers.
-14. `outgoing_transfer_count` - Number of outgoing transfers.",1105,132
+7. `average_balance` - Average recorded account balance.
+8. `latest_balance` - Balance associated with the latest available transaction.
+9. `negative_balance_percentage` - Percentage of records associated with a negative balance.
+10. `card_withdrawal_count` - Number of card-based cash withdrawals.
+11. `cash_deposit_count` - Number of cash-deposit transactions.
+12. `incoming_transfer_count` - Number of incoming transfers.
+13. `outgoing_transfer_count` - Number of outgoing transfers.",1033,122
 model_card_008_dead4dc645be,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Excluded Product Features,8,1,"Product-ownership fields such as `has_card`, `has_loan`, `payment_order_count`, and `banking_product_count` are intentionally excluded from training. They are used later to profile clusters and generate recommendations.
 
 Product ownership may be examined after model training to interpret and label clusters, but it does not directly determine the K-Means assignments.","Document: Customer Segmentation Model Card
@@ -627,17 +621,17 @@ KMeans(
 ```
 
 `random_state=42` supports reproducibility. `n_init=20` runs K-Means with 20 centroid initializations and retains the best clustering objective.",268,28
-model_card_013_8cd2a223f1ab,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Cluster-Count Evaluation,13,1,"The pipeline evaluates candidate cluster counts from `k=2` through `k=8` using inertia, silhouette score, and Davies-Bouldin score.
+model_card_013_2894f5ba1028,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Cluster-Count Evaluation,13,1,"The pipeline evaluates candidate cluster counts from `k=2` through `k=8` using inertia, silhouette score, and Davies-Bouldin score.
 
 | Clusters | Inertia | Silhouette Score | Davies-Bouldin Score |
 |---:|---:|---:|---:|
-| 2 | 45,918.68 | 0.2665 | 1.4649 |
-| 3 | 40,234.79 | 0.2290 | 1.8095 |
-| 4 | 35,121.94 | 0.2271 | 1.5786 |
-| 5 | 31,240.28 | 0.2438 | 1.4554 |
-| 6 | 28,436.12 | 0.2451 | 1.5098 |
-| 7 | 26,361.99 | 0.2381 | 1.4293 |
-| 8 | 24,886.08 | 0.2445 | 1.4099 |
+| 2 | 43,382.57 | 0.2697 | 1.4371 |
+| 3 | 37,795.20 | 0.2874 | 1.1871 |
+| 4 | 33,038.41 | 0.2270 | 1.6628 |
+| 5 | 29,063.28 | 0.2447 | 1.4845 |
+| 6 | 26,063.61 | 0.2627 | 1.4217 |
+| 7 | 24,057.80 | 0.2452 | 1.3950 |
+| 8 | 22,767.72 | 0.2470 | 1.3570 |
 
 The complete results are stored at:
 
@@ -650,13 +644,13 @@ The pipeline evaluates candidate cluster counts from `k=2` through `k=8` using i
 
 | Clusters | Inertia | Silhouette Score | Davies-Bouldin Score |
 |---:|---:|---:|---:|
-| 2 | 45,918.68 | 0.2665 | 1.4649 |
-| 3 | 40,234.79 | 0.2290 | 1.8095 |
-| 4 | 35,121.94 | 0.2271 | 1.5786 |
-| 5 | 31,240.28 | 0.2438 | 1.4554 |
-| 6 | 28,436.12 | 0.2451 | 1.5098 |
-| 7 | 26,361.99 | 0.2381 | 1.4293 |
-| 8 | 24,886.08 | 0.2445 | 1.4099 |
+| 2 | 43,382.57 | 0.2697 | 1.4371 |
+| 3 | 37,795.20 | 0.2874 | 1.1871 |
+| 4 | 33,038.41 | 0.2270 | 1.6628 |
+| 5 | 29,063.28 | 0.2447 | 1.4845 |
+| 6 | 26,063.61 | 0.2627 | 1.4217 |
+| 7 | 24,057.80 | 0.2452 | 1.3950 |
+| 8 | 22,767.72 | 0.2470 | 1.3570 |
 
 The complete results are stored at:
 
@@ -667,117 +661,51 @@ model_card_014_e4bee97e2e87,model_card.md,Customer Segmentation Model Card,Custo
 Section: Customer Segmentation Model Card > Metric Interpretation > Inertia
 
 Inertia is the total squared distance between customers and their cluster centroids. Lower inertia indicates more compact clusters, but inertia naturally decreases as the number of clusters increases.",200,28
-model_card_015_c8085f36065d,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Metric Interpretation > Silhouette Score,15,1,"The silhouette score compares similarity within a cluster with separation from other clusters. Higher is generally better. The highest tested value is 0.2665 for `k=2`, but two clusters are too broad for the project's behavioral and recommendation analysis.","Document: Customer Segmentation Model Card
+model_card_015_440c2a664b1b,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Metric Interpretation > Silhouette Score,15,1,The silhouette score compares similarity within a cluster with separation from other clusters. Higher is generally better. The highest tested value is 0.2874 for `k=3`.,"Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Metric Interpretation > Silhouette Score
 
-The silhouette score compares similarity within a cluster with separation from other clusters. Higher is generally better. The highest tested value is 0.2665 for `k=2`, but two clusters are too broad for the project's behavioral and recommendation analysis.",257,38
-model_card_016_12457e465f9b,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Metric Interpretation > Davies-Bouldin Score,16,1,"The Davies-Bouldin score measures within-cluster similarity and separation between clusters. Lower is generally better. The lowest tested value is 1.4099 for `k=8`, but eight clusters increase fragmentation and interpretation complexity.","Document: Customer Segmentation Model Card
+The silhouette score compares similarity within a cluster with separation from other clusters. Higher is generally better. The highest tested value is 0.2874 for `k=3`.",168,25
+model_card_016_3459f8c67e13,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Metric Interpretation > Davies-Bouldin Score,16,1,The Davies-Bouldin score measures within-cluster similarity and separation between clusters. Lower is generally better. The lowest tested value is 1.1871 for `k=3`.,"Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Metric Interpretation > Davies-Bouldin Score
 
-The Davies-Bouldin score measures within-cluster similarity and separation between clusters. Lower is generally better. The lowest tested value is 1.4099 for `k=8`, but eight clusters increase fragmentation and interpretation complexity.",237,30
-model_card_017_a141aab71120,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Model Selection,17,1,"The selected model uses five clusters:
+The Davies-Bouldin score measures within-cluster similarity and separation between clusters. Lower is generally better. The lowest tested value is 1.1871 for `k=3`.",164,22
+model_card_017_1d3a2a57b26c,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Model Selection,17,1,"The selected model uses three clusters:
 
 ```text
-Inertia: 31,240.28
-Silhouette score: 0.2438
-Davies-Bouldin score: 1.4554
+Inertia: 37,795.20
+Silhouette score: 0.2874
+Davies-Bouldin score: 1.1871
 ```
 
-Five clusters were selected as a practical balance among compactness, separation, segment size, interpretability, behavioral differentiation, and recommendation usefulness. Selection was not based on optimizing only one metric.","Document: Customer Segmentation Model Card
+Three clusters had the best silhouette and Davies-Bouldin scores of the tested counts (2 to 8). The groups still overlap and the largest is broad.
+
+`net_cash_flow` was removed from the features because it nearly duplicated `latest_balance`.","Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Final Model Selection
 
-The selected model uses five clusters:
+The selected model uses three clusters:
 
 ```text
-Inertia: 31,240.28
-Silhouette score: 0.2438
-Davies-Bouldin score: 1.4554
+Inertia: 37,795.20
+Silhouette score: 0.2874
+Davies-Bouldin score: 1.1871
 ```
 
-Five clusters were selected as a practical balance among compactness, separation, segment size, interpretability, behavioral differentiation, and recommendation usefulness. Selection was not based on optimizing only one metric.",353,44
-model_card_018_b0ce56c0c379,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Customer Segments > Cluster 0: High-Value Multi-Product,18,1,"Highly active customers with high balances, transaction volume, and strong post-training product-ownership rates.
+Three clusters had the best silhouette and Davies-Bouldin scores of the tested counts (2 to 8). The groups still overlap and the largest is broad.
 
-```text
-1,464 customers
-32.53% of the portfolio
-```
+`net_cash_flow` was removed from the features because it nearly duplicated `latest_balance`.",367,52
+model_card_018_a5c8cc2db343,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Customer Segments > Cluster 0: Regular Active,18,1,"2,975 customers (66.11%). Active customers mainly using cash deposits and outgoing transfers. A broad group with mixed balances.","Document: Customer Segmentation Model Card
+Section: Customer Segmentation Model Card > Final Customer Segments > Cluster 0: Regular Active
 
-Product ownership supports the business label after clustering and is not a training feature.","Document: Customer Segmentation Model Card
-Section: Customer Segmentation Model Card > Final Customer Segments > Cluster 0: High-Value Multi-Product
+2,975 customers (66.11%). Active customers mainly using cash deposits and outgoing transfers. A broad group with mixed balances.",128,18
+model_card_019_d863911324d7,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Customer Segments > Cluster 1: Low Activity,19,1,183 customers (4.07%). Fewer transactions and a longer time since the last one.,"Document: Customer Segmentation Model Card
+Section: Customer Segmentation Model Card > Final Customer Segments > Cluster 1: Low Activity
 
-Highly active customers with high balances, transaction volume, and strong post-training product-ownership rates.
+183 customers (4.07%). Fewer transactions and a longer time since the last one.",79,13
+model_card_020_e782c7353265,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Customer Segments > Cluster 2: Older Transfer Users,20,1,"1,342 customers (29.82%). Older on average, with frequent transfers and smaller amounts. Age strongly separates this group.","Document: Customer Segmentation Model Card
+Section: Customer Segmentation Model Card > Final Customer Segments > Cluster 2: Older Transfer Users
 
-```text
-1,464 customers
-32.53% of the portfolio
-```
-
-Product ownership supports the business label after clustering and is not a training feature.",261,35
-model_card_019_f45a92bb3c0e,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Customer Segments > Cluster 1: Everyday Cash-Focused,19,1,"Regular customers with moderate balances and transaction activity, strong cash-deposit behavior, and comparatively limited card or loan ownership.
-
-```text
-1,409 customers
-31.31% of the portfolio
-```","Document: Customer Segmentation Model Card
-Section: Customer Segmentation Model Card > Final Customer Segments > Cluster 1: Everyday Cash-Focused
-
-Regular customers with moderate balances and transaction activity, strong cash-deposit behavior, and comparatively limited card or loan ownership.
-
-```text
-1,409 customers
-31.31% of the portfolio
-```",199,26
-model_card_020_cb16e2fa9e3c,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Customer Segments > Cluster 2: Mature Transfer-Focused,20,1,"Older customers with lower transaction values whose activity is concentrated primarily in account transfers.
-
-```text
-1,188 customers
-26.40% of the portfolio
-```","Document: Customer Segmentation Model Card
-Section: Customer Segmentation Model Card > Final Customer Segments > Cluster 2: Mature Transfer-Focused
-
-Older customers with lower transaction values whose activity is concentrated primarily in account transfers.
-
-```text
-1,188 customers
-26.40% of the portfolio
-```",161,22
-model_card_021_86eb7309113d,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Customer Segments > Cluster 3: High-Flow Financially Volatile,21,1,"Customers with high transaction volume and cash flow but elevated historical negative-balance activity.
-
-```text
-260 customers
-5.78% of the portfolio
-```
-
-The word volatile describes historical balance and transaction patterns. It is not a credit-risk, fraud, or financial-distress classification.","Document: Customer Segmentation Model Card
-Section: Customer Segmentation Model Card > Final Customer Segments > Cluster 3: High-Flow Financially Volatile
-
-Customers with high transaction volume and cash flow but elevated historical negative-balance activity.
-
-```text
-260 customers
-5.78% of the portfolio
-```
-
-The word volatile describes historical balance and transaction patterns. It is not a credit-risk, fraud, or financial-distress classification.",297,39
-model_card_022_a2cf8ebfb80a,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Final Customer Segments > Cluster 4: Low-Engagement Dormant,22,1,"Customers with low transaction frequency, longer inactivity, and limited post-training recurring-payment and product engagement.
-
-```text
-179 customers
-3.98% of the portfolio
-```
-
-The model does not determine why a customer has limited activity.","Document: Customer Segmentation Model Card
-Section: Customer Segmentation Model Card > Final Customer Segments > Cluster 4: Low-Engagement Dormant
-
-Customers with low transaction frequency, longer inactivity, and limited post-training recurring-payment and product engagement.
-
-```text
-179 customers
-3.98% of the portfolio
-```
-
-The model does not determine why a customer has limited activity.",245,33
-model_card_023_49304cc398d8,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Cluster Profiles,23,1,"After assignment, the pipeline calculates aggregate profiles including customer count, age, tenure, recency, monthly transaction activity, transaction amounts, cash flow, balances, negative-balance activity, card withdrawals, cash deposits, transfers, card and loan ownership rates, payment-order counts, and product counts.
+1,342 customers (29.82%). Older on average, with frequent transfers and smaller amounts. Age strongly separates this group.",123,17
+model_card_021_9a70358877d5,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Cluster Profiles,21,1,"After assignment, the pipeline calculates aggregate profiles including customer count, age, tenure, recency, monthly transaction activity, transaction amounts, cash flow, balances, negative-balance activity, card withdrawals, cash deposits, transfers, card and loan ownership rates, payment-order counts, and product counts.
 
 Cluster profiles describe group-level averages. They are not exact descriptions of every customer in a cluster.","Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Cluster Profiles
@@ -785,7 +713,7 @@ Section: Customer Segmentation Model Card > Cluster Profiles
 After assignment, the pipeline calculates aggregate profiles including customer count, age, tenure, recency, monthly transaction activity, transaction amounts, cash flow, balances, negative-balance activity, card withdrawals, cash deposits, transfers, card and loan ownership rates, payment-order counts, and product counts.
 
 Cluster profiles describe group-level averages. They are not exact descriptions of every customer in a cluster.",437,54
-model_card_024_f0a05826add1,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Model Outputs,24,1,"Evaluation, profiles, and assignments are saved to:
+model_card_022_ca98bc9fc27c,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Model Outputs,22,1,"Evaluation, profiles, and assignments are saved to:
 
 ```text
 data/processed/segmentation/cluster_evaluation.csv
@@ -827,7 +755,7 @@ Database outputs are:
 ml.customer_segments
 ml.cluster_profiles
 ```",435,31
-model_card_025_180addc33646,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Saved Artifacts,25,1,"The Joblib artifact contains:
+model_card_023_d2bbf141917d,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Saved Artifacts,23,1,"The Joblib artifact contains:
 
 ```text
 model
@@ -857,43 +785,43 @@ segment_descriptions
 ```
 
 Saving these components ensures that future records use the same feature order, clipping limits, transformation, standardization, trained model, and label mappings.",318,35
-model_card_026_f432aa11ce6d,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Model Versioning,26,1,"The current version is `kmeans_v1`. Each customer assignment includes `model_version`, `scored_at`, and `snapshot_date` for traceability.","Document: Customer Segmentation Model Card
+model_card_024_90bf5c4cbea3,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Model Versioning,24,1,"The current version is `kmeans_v1`. Each customer assignment includes `model_version`, `scored_at`, and `snapshot_date` for traceability.","Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Model Versioning
 
 The current version is `kmeans_v1`. Each customer assignment includes `model_version`, `scored_at`, and `snapshot_date` for traceability.",137,15
-model_card_027_42a19169582b,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Historical dataset,27,1,The model uses historical anonymized data and must not be represented as a model trained on current banking behavior.,"Document: Customer Segmentation Model Card
+model_card_025_615f412b6533,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Historical dataset,25,1,The model uses historical anonymized data and must not be represented as a model trained on current banking behavior.,"Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Known Limitations > Historical dataset
 
 The model uses historical anonymized data and must not be represented as a model trained on current banking behavior.",117,19
-model_card_028_eebd3e1bd299,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Moderate separation,28,1,"The silhouette scores show that the segments are not perfectly separated. Customer behavior often exists on a continuum, so cluster boundaries must not be treated as absolute.","Document: Customer Segmentation Model Card
+model_card_026_aaa62e4f759e,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Moderate separation,26,1,"The silhouette scores show that the segments are not perfectly separated. Customer behavior often exists on a continuum, so cluster boundaries must not be treated as absolute.","Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Known Limitations > Moderate separation
 
 The silhouette scores show that the segments are not perfectly separated. Customer behavior often exists on a continuum, so cluster boundaries must not be treated as absolute.",175,27
-model_card_029_75d4ecb204f8,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Sensitivity to preprocessing,29,1,"Assignments may change when feature definitions, clipping limits, transformations, scaling, source data, cluster count, random initialization, or software versions change.","Document: Customer Segmentation Model Card
+model_card_027_f49378ed5991,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Sensitivity to preprocessing,27,1,"Assignments may change when feature definitions, clipping limits, transformations, scaling, source data, cluster count, random initialization, or software versions change.","Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Known Limitations > Sensitivity to preprocessing
 
 Assignments may change when feature definitions, clipping limits, transformations, scaling, source data, cluster count, random initialization, or software versions change.",171,20
-model_card_030_8d2fc0fcea35,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Hard assignments,30,1,K-Means assigns every customer to exactly one cluster and does not express uncertainty or partial membership across segments.,"Document: Customer Segmentation Model Card
+model_card_028_a58cd2a25d7f,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Hard assignments,28,1,K-Means assigns every customer to exactly one cluster and does not express uncertainty or partial membership across segments.,"Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Known Limitations > Hard assignments
 
 K-Means assigns every customer to exactly one cluster and does not express uncertainty or partial membership across segments.",125,18
-model_card_031_1433ea93cd13,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Human-created labels,31,1,K-Means produces numeric cluster identifiers. Segment names are human interpretations created after reviewing aggregate profiles.,"Document: Customer Segmentation Model Card
+model_card_029_ba73a761198d,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Human-created labels,29,1,K-Means produces numeric cluster identifiers. Segment names are human interpretations created after reviewing aggregate profiles.,"Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Known Limitations > Human-created labels
 
 K-Means produces numeric cluster identifiers. Segment names are human interpretations created after reviewing aggregate profiles.",129,15
-model_card_032_5745a179f7a4,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > No causal interpretation,32,1,The model identifies similarities and associations. It does not establish that one behavior causes another.,"Document: Customer Segmentation Model Card
+model_card_030_90cd81e25ad6,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > No causal interpretation,30,1,The model identifies similarities and associations. It does not establish that one behavior causes another.,"Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Known Limitations > No causal interpretation
 
 The model identifies similarities and associations. It does not establish that one behavior causes another.",107,15
-model_card_033_dd6358a32924,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > No individual prediction,33,1,A cluster assignment summarizes similarity to a centroid. It does not predict an individual's future actions.,"Document: Customer Segmentation Model Card
+model_card_031_c1a9fa614b73,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > No individual prediction,31,1,A cluster assignment summarizes similarity to a centroid. It does not predict an individual's future actions.,"Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Known Limitations > No individual prediction
 
 A cluster assignment summarizes similarity to a centroid. It does not predict an individual's future actions.",109,16
-model_card_034_4bca821eff3b,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Limited context,34,1,"The model does not include customer goals, satisfaction, current economic conditions, digital interactions, marketing responses, preferences, or reasons for inactivity.","Document: Customer Segmentation Model Card
+model_card_032_cd11e5dda13e,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Known Limitations > Limited context,32,1,"The model does not include customer goals, satisfaction, current economic conditions, digital interactions, marketing responses, preferences, or reasons for inactivity.","Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Known Limitations > Limited context
 
 The model does not include customer goals, satisfaction, current economic conditions, digital interactions, marketing responses, preferences, or reasons for inactivity.",168,20
-model_card_035_c27aa3872c7d,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Monitoring Recommendations,35,1,"When retraining or applying the pipeline to new data, monitor missing values, feature distributions, clipping limits, cluster sizes, profile changes, silhouette score, Davies-Bouldin score, inertia, segment stability, recommendation distribution, customer coverage, and model versions.
+model_card_033_0c4ae4d75826,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Monitoring Recommendations,33,1,"When retraining or applying the pipeline to new data, monitor missing values, feature distributions, clipping limits, cluster sizes, profile changes, silhouette score, Davies-Bouldin score, inertia, segment stability, recommendation distribution, customer coverage, and model versions.
 
 Unexpected changes should be reviewed before new outputs are published.","Document: Customer Segmentation Model Card
 Section: Customer Segmentation Model Card > Monitoring Recommendations
@@ -901,7 +829,7 @@ Section: Customer Segmentation Model Card > Monitoring Recommendations
 When retraining or applying the pipeline to new data, monitor missing values, feature distributions, clipping limits, cluster sizes, profile changes, silhouette score, Davies-Bouldin score, inertia, segment stability, recommendation distribution, customer coverage, and model versions.
 
 Unexpected changes should be reviewed before new outputs are published.",358,44
-model_card_036_6c978469622b,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Responsible AI Guidance,36,1,"The RAG assistant may explain model design, selected features, preprocessing, metrics, segment profiles, and limitations.
+model_card_034_36857911653a,model_card.md,Customer Segmentation Model Card,Customer Segmentation Model Card > Responsible AI Guidance,34,1,"The RAG assistant may explain model design, selected features, preprocessing, metrics, segment profiles, and limitations.
 
 It must not present cluster assignments as objective facts about a person, describe the model as a credit-risk model, claim that a segment predicts default or purchases, infer protected characteristics, make eligibility or lending decisions, make pricing decisions, or describe recommendation scores as probabilities.
 
@@ -1425,7 +1353,7 @@ The current mart contains:
 ```text
 4,500 customer records
 ```",553,73
-pipeline_architecture_012_de994a36142f,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 7: Segmentation Feature Mart,12,1,"The segmentation feature model is:
+pipeline_architecture_012_2dba30519512,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 7: Segmentation Feature Mart,12,1,"The segmentation feature model is:
 
 ```text
 dbt/models/marts/mart_customer_segmentation_features.sql
@@ -1433,7 +1361,7 @@ dbt/models/marts/mart_customer_segmentation_features.sql
 
 It prepares customer-level variables required by the K-Means pipeline.
 
-It includes the 14 clustering features:
+It includes the 13 clustering features, plus `net_cash_flow`, which is not used for clustering:
 
 ```text
 customer_age_at_snapshot
@@ -1467,7 +1395,7 @@ dbt/models/marts/mart_customer_segmentation_features.sql
 
 It prepares customer-level variables required by the K-Means pipeline.
 
-It includes the 14 clustering features:
+It includes the 13 clustering features, plus `net_cash_flow`, which is not used for clustering:
 
 ```text
 customer_age_at_snapshot
@@ -1490,8 +1418,8 @@ The database relation is:
 
 ```text
 analytics.mart_customer_segmentation_features
-```",649,46
-pipeline_architecture_013_6263ba7ce7f1,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 8: K-Means Segmentation,13,1,"The segmentation pipeline is implemented in:
+```",705,54
+pipeline_architecture_013_855dc19036a3,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 8: K-Means Segmentation,13,1,"The segmentation pipeline is implemented in:
 
 ```text
 src/segmentation/train_segmentation.py
@@ -1505,7 +1433,7 @@ The pipeline:
 4. Applies a Yeo-Johnson transformation.
 5. Standardizes the transformed features.
 6. Evaluates K-Means models from `k=2` through `k=8`.
-7. Trains the selected five-cluster model.
+7. Trains the selected three-cluster model.
 8. Creates business-readable cluster profiles.
 9. Saves model artifacts.
 10. Writes assignments and profiles to PostgreSQL.
@@ -1540,7 +1468,7 @@ The pipeline:
 4. Applies a Yeo-Johnson transformation.
 5. Standardizes the transformed features.
 6. Evaluates K-Means models from `k=2` through `k=8`.
-7. Trains the selected five-cluster model.
+7. Trains the selected three-cluster model.
 8. Creates business-readable cluster profiles.
 9. Saves model artifacts.
 10. Writes assignments and profiles to PostgreSQL.
@@ -1558,7 +1486,7 @@ The model version is:
 
 ```text
 kmeans_v1
-```",707,98
+```",708,98
 pipeline_architecture_014_b3f81f19633e,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Segmentation Outputs,14,1,"The segmentation pipeline creates:
 
 ```text
@@ -1651,7 +1579,7 @@ It contains the complete Customer 360 fields plus:
 
 This mart is the primary customer dataset used by the dashboard and
 recommendation engine.",456,61
-pipeline_architecture_016_7274c97e2327,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 10: Product Recommendations,16,1,"The recommendation pipeline is implemented in:
+pipeline_architecture_016_1f2de6efc5bb,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 10: Product Recommendations,16,1,"The recommendation pipeline is implemented in:
 
 ```text
 src/recommendations/generate_recommendations.py
@@ -1671,7 +1599,7 @@ It uses transparent business rules based on:
 The recommendation version is:
 
 ```text
-rules_v1
+rules_v3
 ```
 
 The pipeline evaluates six recommendation types:
@@ -1708,7 +1636,7 @@ It uses transparent business rules based on:
 The recommendation version is:
 
 ```text
-rules_v1
+rules_v3
 ```
 
 The pipeline evaluates six recommendation types:
@@ -1723,7 +1651,7 @@ Account Re-Engagement Review
 ```
 
 The pipeline retains a maximum of three recommendations per customer.",694,88
-pipeline_architecture_017_b703b69d0f8b,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Recommendation Outputs,17,1,"Recommendations are saved to:
+pipeline_architecture_017_4f398db08797,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Recommendation Outputs,17,1,"Recommendations are saved to:
 
 ```text
 data/processed/recommendations/customer_product_recommendations.csv
@@ -1744,8 +1672,8 @@ analytics.mart_product_recommendations
 The current validated output contains:
 
 ```text
-12,175 recommendations
-4,500 customers with recommendations
+9,914 recommendations
+4,441 customers with recommendations
 6 product types
 ```","Document: Banking Analytics Pipeline Architecture
 Section: Banking Analytics Pipeline Architecture > Recommendation Outputs
@@ -1771,11 +1699,11 @@ analytics.mart_product_recommendations
 The current validated output contains:
 
 ```text
-12,175 recommendations
-4,500 customers with recommendations
+9,914 recommendations
+4,441 customers with recommendations
 6 product types
-```",407,39
-pipeline_architecture_018_c7a56d87e467,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 11: dbt Testing and Validation,18,1,"dbt YAML files define tests for:
+```",406,39
+pipeline_architecture_018_2693cce53819,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 11: dbt Testing and Validation,18,1,"dbt YAML files define tests for:
 
 - Required identifiers.
 - Unique identifiers.
@@ -1791,7 +1719,7 @@ pipeline_architecture_018_c7a56d87e467,pipeline_architecture.md,Banking Analytic
 The completed pipeline currently reports:
 
 ```text
-PASS=167
+PASS=169
 WARN=0
 ERROR=0
 SKIP=0
@@ -1821,7 +1749,7 @@ dbt YAML files define tests for:
 The completed pipeline currently reports:
 
 ```text
-PASS=167
+PASS=169
 WARN=0
 ERROR=0
 SKIP=0
@@ -1937,7 +1865,7 @@ Recommendations
 Customer 360
 Model Insights
 ```",334,46
-pipeline_architecture_021_ea117e52f22e,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 14: Dashboard Data Export,21,1,"The public Streamlit application cannot connect to a PostgreSQL container
+pipeline_architecture_021_f8a86920d9eb,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 14: Dashboard Data Export,21,1,"The public Streamlit application cannot connect to a PostgreSQL container
 running on a local computer.
 
 The export utility is:
@@ -1968,9 +1896,9 @@ The current deployment snapshot contains:
 
 ```text
 4,500 customers
-5 segments
-12,175 recommendations
-4,500 customers with recommendations
+3 segments
+9,914 recommendations
+4,441 customers with recommendations
 ```","Document: Banking Analytics Pipeline Architecture
 Section: Banking Analytics Pipeline Architecture > Layer 14: Dashboard Data Export
 
@@ -2005,10 +1933,10 @@ The current deployment snapshot contains:
 
 ```text
 4,500 customers
-5 segments
-12,175 recommendations
-4,500 customers with recommendations
-```",714,80
+3 segments
+9,914 recommendations
+4,441 customers with recommendations
+```",713,80
 pipeline_architecture_022_54c55df09eeb,pipeline_architecture.md,Banking Analytics Pipeline Architecture,Banking Analytics Pipeline Architecture > Layer 15: Public Streamlit Dashboard,22,1,"The deployment dashboard is:
 
 ```text
@@ -2323,9 +2251,9 @@ All outputs should clearly distinguish between:
 - Human-created segment labels.
 - Rule-based recommendations.
 - AI-generated explanations.",796,102
-recommendation_rules_001_3e8beb5e6dc3,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Purpose,1,1,"This document explains the transparent business rules used by the Banking Customer Segmentation and Product Recommendation Platform.
+recommendation_rules_001_e0c25fc54f9b,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Purpose,1,1,"This document explains the transparent business rules used by the Banking Customer Segmentation and Product Recommendation Platform.
 
-The recommendation engine is implemented in `src/recommendations/generate_recommendations.py`. The current recommendation version is `rules_v1`.
+The recommendation engine is implemented in `src/recommendations/generate_recommendations.py`. The current recommendation version is `rules_v3`.
 
 The engine generates product suggestions from historical account behavior, customer-segment assignments, account balances, cash flow, activity, and existing product ownership.
 
@@ -2334,7 +2262,7 @@ Section: Product Recommendation Rules > Purpose
 
 This document explains the transparent business rules used by the Banking Customer Segmentation and Product Recommendation Platform.
 
-The recommendation engine is implemented in `src/recommendations/generate_recommendations.py`. The current recommendation version is `rules_v1`.
+The recommendation engine is implemented in `src/recommendations/generate_recommendations.py`. The current recommendation version is `rules_v3`.
 
 The engine generates product suggestions from historical account behavior, customer-segment assignments, account balances, cash flow, activity, and existing product ownership.
 
@@ -2381,7 +2309,7 @@ The recommendation engine uses the following customer-level fields:
 | `payment_order_count` | Number of scheduled payment orders |
 | `banking_product_count` | Number of banking products associated with the customer |
 | `snapshot_date` | Date represented by the Customer 360 snapshot |",1211,171
-recommendation_rules_003_7a19fc7f3a61,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > General Recommendation Process,3,1,"For every customer, the engine:
+recommendation_rules_003_0116a1adbab9,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > General Recommendation Process,3,1,"For every customer, the engine:
 
 1. Evaluates all six product rules.
 2. Creates every recommendation for which the customer satisfies the required conditions.
@@ -2390,7 +2318,7 @@ recommendation_rules_003_7a19fc7f3a61,recommendation_rules.md,Product Recommenda
 5. Keeps a maximum of three recommendations per customer.
 6. Assigns ranks starting with rank 1.
 7. Stores the recommendation version and snapshot date.
-8. Validates coverage, uniqueness, scores, and ranks.
+8. Reports coverage and validates uniqueness, scores, and ranks.
 9. Saves the results to a CSV file and PostgreSQL.
 
 A higher recommendation score indicates that more of the rule's supporting conditions were satisfied. It is not a probability that the customer will purchase or qualify for the product.","Document: Product Recommendation Rules
@@ -2405,10 +2333,10 @@ For every customer, the engine:
 5. Keeps a maximum of three recommendations per customer.
 6. Assigns ranks starting with rank 1.
 7. Stores the recommendation version and snapshot date.
-8. Validates coverage, uniqueness, scores, and ranks.
+8. Reports coverage and validates uniqueness, scores, and ranks.
 9. Saves the results to a CSV file and PostgreSQL.
 
-A higher recommendation score indicates that more of the rule's supporting conditions were satisfied. It is not a probability that the customer will purchase or qualify for the product.",728,111
+A higher recommendation score indicates that more of the rule's supporting conditions were satisfied. It is not a probability that the customer will purchase or qualify for the product.",739,113
 recommendation_rules_004_d3924b5a22b7,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Payment Card > Required Condition,4,1,"A Payment Card recommendation is generated only when the customer does not currently have a card:
 
 ```python
@@ -2421,7 +2349,7 @@ A Payment Card recommendation is generated only when the customer does not curre
 ```python
 not bool(customer[""has_card""])
 ```",143,20
-recommendation_rules_005_a4ffeb226252,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Payment Card > Score Calculation,5,1,"The starting score is 70.
+recommendation_rules_005_fe0961b53883,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Payment Card > Score Calculation,5,1,"The starting score is 70.
 
 Add 10 points when:
 
@@ -2429,13 +2357,7 @@ Add 10 points when:
 average_monthly_transaction_count >= 5
 ```
 
-Add another 10 points when:
-
-```text
-segment_name == ""High-Value Multi-Product""
-```
-
-Possible scores are 70, 80, or 90.","Document: Product Recommendation Rules
+Possible scores are 70 or 80.","Document: Product Recommendation Rules
 Section: Product Recommendation Rules > Payment Card > Score Calculation
 
 The starting score is 70.
@@ -2446,13 +2368,7 @@ Add 10 points when:
 average_monthly_transaction_count >= 5
 ```
 
-Add another 10 points when:
-
-```text
-segment_name == ""High-Value Multi-Product""
-```
-
-Possible scores are 70, 80, or 90.",219,32
+Possible scores are 70 or 80.",129,20
 recommendation_rules_006_2f4668bf8bb4,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Payment Card > Recommendation Reason,6,1,The customer does not currently have a card and shows transaction activity that may benefit from card-based payments.,"Document: Product Recommendation Rules
 Section: Product Recommendation Rules > Payment Card > Recommendation Reason
 
@@ -2493,7 +2409,7 @@ This means:
 - The customer has transacted within the last 30 days.
 - The customer has positive net cash flow.
 - The customer's negative-balance activity is no more than 1 percent.",450,69
-recommendation_rules_009_d88b816f74b9,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Personal Loan Consultation > Score Calculation,9,1,"The starting score is 60.
+recommendation_rules_009_723334a174b3,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Personal Loan Consultation > Score Calculation,9,1,"The starting score is 60.
 
 Add 10 points when:
 
@@ -2501,13 +2417,7 @@ Add 10 points when:
 average_balance >= 30000
 ```
 
-Add another 10 points when:
-
-```text
-segment_name == ""High-Value Multi-Product""
-```
-
-Possible scores are 60, 70, or 80.","Document: Product Recommendation Rules
+Possible scores are 60 or 70.","Document: Product Recommendation Rules
 Section: Product Recommendation Rules > Personal Loan Consultation > Score Calculation
 
 The starting score is 60.
@@ -2518,13 +2428,7 @@ Add 10 points when:
 average_balance >= 30000
 ```
 
-Add another 10 points when:
-
-```text
-segment_name == ""High-Value Multi-Product""
-```
-
-Possible scores are 60, 70, or 80.",205,32
+Possible scores are 60 or 70.",115,20
 recommendation_rules_010_1456825a0416,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Personal Loan Consultation > Recommendation Reason,10,1,"The customer is active, has positive net cash flow, and does not currently have a loan. The recommendation is an invitation for review and not an approval decision.","Document: Product Recommendation Rules
 Section: Product Recommendation Rules > Personal Loan Consultation > Recommendation Reason
 
@@ -2549,60 +2453,28 @@ It must never be described as:
 - A creditworthiness assessment.
 - A pricing decision.
 - A replacement for formal underwriting.",285,45
-recommendation_rules_012_67c7b26f2c77,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Savings Account > Required Conditions,12,1,"A Savings Account recommendation is generated when both conditions are true:
-
-```text
-net_cash_flow > 0
-latest_balance > 0
+recommendation_rules_012_0d909f7e0bda,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Savings Account > Required Conditions,12,1,"```text
+average_balance >= 30000
+latest_balance > average_balance
 ```","Document: Product Recommendation Rules
 Section: Product Recommendation Rules > Savings Account > Required Conditions
 
-A Savings Account recommendation is generated when both conditions are true:
-
-```text
-net_cash_flow > 0
-latest_balance > 0
-```",126,19
-recommendation_rules_013_645daa41b123,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Savings Account > Score Calculation,13,1,"The starting score is 55.
-
-Add 15 points when:
-
 ```text
 average_balance >= 30000
-```
-
-Add 10 points when:
-
-```text
-net_cash_flow >= 50000
-```
-
-Possible scores are 55, 65, 70, or 80.","Document: Product Recommendation Rules
+latest_balance > average_balance
+```",69,8
+recommendation_rules_013_df1d7ef7360b,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Savings Account > Score Calculation,13,1,The starting score is 70. Add 10 points when `net_cash_flow >= 50000`. Possible scores are 70 or 80.,"Document: Product Recommendation Rules
 Section: Product Recommendation Rules > Savings Account > Score Calculation
 
-The starting score is 55.
-
-Add 15 points when:
-
-```text
-average_balance >= 30000
-```
-
-Add 10 points when:
-
-```text
-net_cash_flow >= 50000
-```
-
-Possible scores are 55, 65, 70, or 80.",181,31
-recommendation_rules_014_08799f446d73,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Savings Account > Recommendation Reason,14,1,Positive cash flow and account balances indicate an opportunity to move available funds into savings.,"Document: Product Recommendation Rules
+The starting score is 70. Add 10 points when `net_cash_flow >= 50000`. Possible scores are 70 or 80.",100,18
+recommendation_rules_014_fbc2dba90a85,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Savings Account > Recommendation Reason,14,1,"The average balance is at least 30,000 and the latest balance is above the average balance, so savings may be worth reviewing. The latest balance is compared with the customer's own average balance, not with 30,000.","Document: Product Recommendation Rules
 Section: Product Recommendation Rules > Savings Account > Recommendation Reason
 
-Positive cash flow and account balances indicate an opportunity to move available funds into savings.",101,15
-recommendation_rules_015_59080fee6b0a,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Savings Account > Interpretation,15,1,This recommendation identifies a potential savings opportunity from positive historical cash flow and balances. The rule does not determine how much a customer should save and does not provide financial advice.,"Document: Product Recommendation Rules
+The average balance is at least 30,000 and the latest balance is above the average balance, so savings may be worth reviewing. The latest balance is compared with the customer's own average balance, not with 30,000.",215,36
+recommendation_rules_015_9b50f6d68f11,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Savings Account > Interpretation,15,1,"The 30,000 limit is a business assumption. It has not been tested against real outcomes. This is not financial advice.","Document: Product Recommendation Rules
 Section: Product Recommendation Rules > Savings Account > Interpretation
 
-This recommendation identifies a potential savings opportunity from positive historical cash flow and balances. The rule does not determine how much a customer should save and does not provide financial advice.",210,31
+The 30,000 limit is a business assumption. It has not been tested against real outcomes. This is not financial advice.",118,20
 recommendation_rules_016_33f44ab37785,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Overdraft Protection > Required Condition,16,1,"An Overdraft Protection recommendation is generated when:
 
 ```text
@@ -2797,53 +2669,44 @@ The rule-evaluation order is:
 4. Overdraft Protection.
 5. Automatic Payment Setup.
 6. Account Re-Engagement Review.",851,108
-recommendation_rules_029_d268be08de5a,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Current Recommendation Output,29,1,"The current validated output contains:
-
-```text
-12,175 recommendations
-4,500 customers with recommendations
-6 product types
+recommendation_rules_029_44d556adfa7d,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Current Recommendation Output,29,1,"```text
+9,914 recommendations
+4,441 customers with recommendations
+59 customers without recommendations
 Maximum of 3 recommendations per customer
 ```
 
-Current recommendation counts by product are:
-
 | Recommended Product | Recommendation Count |
 |---|---:|
-| Savings Account | 4,452 |
-| Payment Card | 3,607 |
-| Personal Loan Consultation | 3,566 |
+| Payment Card | 3,608 |
+| Personal Loan Consultation | 3,584 |
+| Savings Account | 1,913 |
+| Automatic Payment Setup | 446 |
 | Overdraft Protection | 287 |
-| Automatic Payment Setup | 188 |
-| Account Re-Engagement Review | 75 |
+| Account Re-Engagement Review | 76 |
 
-These counts represent the current dataset and recommendation version. They may change when source data, customer features, segments, or business rules change.","Document: Product Recommendation Rules
+Payment Card and Personal Loan Consultation reach most customers, so they are not narrowly targeted.","Document: Product Recommendation Rules
 Section: Product Recommendation Rules > Current Recommendation Output
 
-The current validated output contains:
-
 ```text
-12,175 recommendations
-4,500 customers with recommendations
-6 product types
+9,914 recommendations
+4,441 customers with recommendations
+59 customers without recommendations
 Maximum of 3 recommendations per customer
 ```
 
-Current recommendation counts by product are:
-
 | Recommended Product | Recommendation Count |
 |---|---:|
-| Savings Account | 4,452 |
-| Payment Card | 3,607 |
-| Personal Loan Consultation | 3,566 |
+| Payment Card | 3,608 |
+| Personal Loan Consultation | 3,584 |
+| Savings Account | 1,913 |
+| Automatic Payment Setup | 446 |
 | Overdraft Protection | 287 |
-| Automatic Payment Setup | 188 |
-| Account Re-Engagement Review | 75 |
+| Account Re-Engagement Review | 76 |
 
-These counts represent the current dataset and recommendation version. They may change when source data, customer features, segments, or business rules change.",631,97
-recommendation_rules_030_1a92d770b056,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Validation Rules,30,1,"Before the results are saved, the pipeline validates:
+Payment Card and Personal Loan Consultation reach most customers, so they are not narrowly targeted.",505,80
+recommendation_rules_030_3379662f0dba,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Validation Rules,30,1,"Before the results are saved, the pipeline validates:
 
-- Every input customer has at least one retained recommendation.
 - No duplicate customer-product combinations exist.
 - Recommendation scores are between 0 and 100.
 - Recommendation ranks are between 1 and 3.
@@ -2852,7 +2715,7 @@ recommendation_rules_030_1a92d770b056,recommendation_rules.md,Product Recommenda
 The current validated output has:
 
 ```text
-Customers without recommendations: 0
+Customers without recommendations: 59 (allowed)
 Duplicate customer-product pairs: 0
 Invalid scores: 0
 Invalid ranks: 0
@@ -2862,7 +2725,6 @@ Section: Product Recommendation Rules > Validation Rules
 
 Before the results are saved, the pipeline validates:
 
-- Every input customer has at least one retained recommendation.
 - No duplicate customer-product combinations exist.
 - Recommendation scores are between 0 and 100.
 - Recommendation ranks are between 1 and 3.
@@ -2871,12 +2733,12 @@ Before the results are saved, the pipeline validates:
 The current validated output has:
 
 ```text
-Customers without recommendations: 0
+Customers without recommendations: 59 (allowed)
 Duplicate customer-product pairs: 0
 Invalid scores: 0
 Invalid ranks: 0
 Customers with more than 3 recommendations: 0
-```",515,76
+```",461,67
 recommendation_rules_031_3bf55744e47a,recommendation_rules.md,Product Recommendation Rules,Product Recommendation Rules > Output Locations,31,1,"The validated recommendations are saved to:
 
 ```text
@@ -3467,12 +3329,12 @@ If sufficient evidence is unavailable, the assistant must say:
 
 > I do not have enough verified information in the available project data
 > and documentation to answer that question.",614,87
-responsible_use_015_7a94555a24dd,responsible_use.md,Responsible Use and AI Safety Policy,Responsible Use and AI Safety Policy > Source Citation Requirement,15,1,"Every RAG-generated answer must identify the information sources used.
+responsible_use_015_809ed31ff036,responsible_use.md,Responsible Use and AI Safety Policy,Responsible Use and AI Safety Policy > Source Citation Requirement,15,1,"Every RAG-generated answer must identify the information sources used.
 
 Examples include:
 
 ```text
-Source: segment_profiles.md — Low-Engagement Dormant
+Source: segment_profiles.md — Low Activity
 Source: recommendation_rules.md — Savings Account
 Source: model_card.md — Final Model Selection
 Source: Customer 360 record — Customer 16","Document: Responsible Use and AI Safety Policy
@@ -3483,437 +3345,99 @@ Every RAG-generated answer must identify the information sources used.
 Examples include:
 
 ```text
-Source: segment_profiles.md — Low-Engagement Dormant
+Source: segment_profiles.md — Low Activity
 Source: recommendation_rules.md — Savings Account
 Source: model_card.md — Final Model Selection
-Source: Customer 360 record — Customer 16",289,35
-segment_profiles_001_a48768e0a3f4,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Purpose,1,1,"This document describes the five customer segments produced by the
-Banking Customer Segmentation and Product Recommendation Platform.
-
-The segments were created using K-Means clustering applied to behavioral,
-transactional, balance, cash-flow, and product-ownership features.
-
-These segments describe patterns found in the historical anonymized
-dataset. They do not predict an individual customer's future behavior and
-must not be used for credit approval, product eligibility, pricing, or
-adverse-action decisions.","Document: Customer Segment Profiles
+Source: Customer 360 record — Customer 16",279,35
+segment_profiles_001_23ed7ec8d4fc,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Purpose,1,1,"This document describes the three customer segments. They summarize historical, anonymized data. They do not predict individual behavior and must not be used for credit, eligibility, pricing or adverse-action decisions.","Document: Customer Segment Profiles
 Section: Customer Segment Profiles > Purpose
 
-This document describes the five customer segments produced by the
-Banking Customer Segmentation and Product Recommendation Platform.
-
-The segments were created using K-Means clustering applied to behavioral,
-transactional, balance, cash-flow, and product-ownership features.
-
-These segments describe patterns found in the historical anonymized
-dataset. They do not predict an individual customer's future behavior and
-must not be used for credit approval, product eligibility, pricing, or
-adverse-action decisions.",515,66
-segment_profiles_002_97b90dbbd87e,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Portfolio Summary,2,1,"The segmentation model assigned 4,500 customers to five segments.
-
-| Segment | Customers | Portfolio Share |
+This document describes the three customer segments. They summarize historical, anonymized data. They do not predict individual behavior and must not be used for credit, eligibility, pricing or adverse-action decisions.",219,30
+segment_profiles_002_3504f6a38d5c,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Portfolio Summary,2,1,"| Segment | Customers | Portfolio Share |
 |---|---:|---:|
-| High-Value Multi-Product | 1,464 | 32.53% |
-| Everyday Cash-Focused | 1,409 | 31.31% |
-| Mature Transfer-Focused | 1,188 | 26.40% |
-| High-Flow Financially Volatile | 260 | 5.78% |
-| Low-Engagement Dormant | 179 | 3.98% |
-
-The customer counts represent the current model output and may change if
-the model is retrained or the source data changes.","Document: Customer Segment Profiles
+| Regular Active | 2,975 | 66.11% |
+| Older Transfer Users | 1,342 | 29.82% |
+| Low Activity | 183 | 4.07% |","Document: Customer Segment Profiles
 Section: Customer Segment Profiles > Portfolio Summary
 
-The segmentation model assigned 4,500 customers to five segments.
-
 | Segment | Customers | Portfolio Share |
 |---|---:|---:|
-| High-Value Multi-Product | 1,464 | 32.53% |
-| Everyday Cash-Focused | 1,409 | 31.31% |
-| Mature Transfer-Focused | 1,188 | 26.40% |
-| High-Flow Financially Volatile | 260 | 5.78% |
-| Low-Engagement Dormant | 179 | 3.98% |
-
-The customer counts represent the current model output and may change if
-the model is retrained or the source data changes.",473,80
-segment_profiles_003_8916c753f5de,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > High-Value Multi-Product > Description,3,1,"Customers in the High-Value Multi-Product segment demonstrate relatively
-strong account value, higher banking-product ownership, and broad
-engagement with the bank.
-
-These customers commonly use more than one banking service and represent
-an established and valuable portion of the customer portfolio.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > High-Value Multi-Product > Description
-
-Customers in the High-Value Multi-Product segment demonstrate relatively
-strong account value, higher banking-product ownership, and broad
-engagement with the bank.
-
-These customers commonly use more than one banking service and represent
-an established and valuable portion of the customer portfolio.",301,40
-segment_profiles_004_465f9550559d,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > High-Value Multi-Product > Common Characteristics,4,1,"- Relatively high average or latest account balances.
-- Broader ownership of banking products.
-- Stronger overall engagement with the bank.
-- Regular transaction activity.
-- Greater use of cards, loans, payment orders, or other services.
-- Longer or more established banking relationships.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > High-Value Multi-Product > Common Characteristics
-
-- Relatively high average or latest account balances.
-- Broader ownership of banking products.
-- Stronger overall engagement with the bank.
-- Regular transaction activity.
-- Greater use of cards, loans, payment orders, or other services.
-- Longer or more established banking relationships.",289,43
-segment_profiles_005_fe5d7d6973f7,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > High-Value Multi-Product > Business Interpretation,5,1,"This segment can be used to understand the behavior of highly engaged
-customers and identify opportunities for relationship development,
-retention, and relevant service education.
-
-The segment name does not mean that every customer is profitable or
-eligible for every banking product.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > High-Value Multi-Product > Business Interpretation
-
-This segment can be used to understand the behavior of highly engaged
-customers and identify opportunities for relationship development,
-retention, and relevant service education.
-
-The segment name does not mean that every customer is profitable or
-eligible for every banking product.",284,41
-segment_profiles_006_7189d7e12732,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > High-Value Multi-Product > Potential Recommendation Context,6,1,"Depending on existing product ownership and customer behavior, transparent
-rules may identify products such as:
-
-- Savings Account.
-- Payment Card.
-- Automatic Payment Setup.
-- Personal Loan Consultation.
-
-Recommendations are educational portfolio suggestions. They are not
-guaranteed offers or eligibility decisions.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > High-Value Multi-Product > Potential Recommendation Context
-
-Depending on existing product ownership and customer behavior, transparent
-rules may identify products such as:
-
-- Savings Account.
-- Payment Card.
-- Automatic Payment Setup.
-- Personal Loan Consultation.
-
-Recommendations are educational portfolio suggestions. They are not
-guaranteed offers or eligibility decisions.",317,42
-segment_profiles_007_68e434e38b15,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Everyday Cash-Focused > Description,7,1,"Customers in the Everyday Cash-Focused segment primarily demonstrate
-routine banking behavior involving cash deposits, cash withdrawals, and
-regular account usage.
-
-Their behavior reflects practical day-to-day banking rather than extensive
-use of multiple financial products.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Everyday Cash-Focused > Description
-
-Customers in the Everyday Cash-Focused segment primarily demonstrate
-routine banking behavior involving cash deposits, cash withdrawals, and
-regular account usage.
-
-Their behavior reflects practical day-to-day banking rather than extensive
-use of multiple financial products.",275,34
-segment_profiles_008_1440d63d5bc6,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Everyday Cash-Focused > Common Characteristics,8,1,"- Frequent cash-related activity.
-- Routine deposits and withdrawals.
-- Moderate transaction frequency.
-- Everyday account usage.
-- Lower product diversification than the High-Value Multi-Product segment.
-- Possible opportunity for card or automated-payment adoption.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Everyday Cash-Focused > Common Characteristics
-
-- Frequent cash-related activity.
-- Routine deposits and withdrawals.
-- Moderate transaction frequency.
-- Everyday account usage.
-- Lower product diversification than the High-Value Multi-Product segment.
-- Possible opportunity for card or automated-payment adoption.",267,34
-segment_profiles_009_920242f749dc,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Everyday Cash-Focused > Business Interpretation,9,1,"This segment helps identify customers who actively use their accounts but
-may rely heavily on cash-based transactions.
-
-The segment can support analysis of digital-payment adoption, payment-card
-usage, savings behavior, and routine banking needs.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Everyday Cash-Focused > Business Interpretation
-
-This segment helps identify customers who actively use their accounts but
-may rely heavily on cash-based transactions.
-
-The segment can support analysis of digital-payment adoption, payment-card
-usage, savings behavior, and routine banking needs.",246,33
-segment_profiles_010_9dc0b22f24ed,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Everyday Cash-Focused > Potential Recommendation Context,10,1,"Depending on current ownership and behavior, rule-based recommendations
-may include:
-
-- Payment Card.
-- Savings Account.
-- Automatic Payment Setup.
-
-A recommendation should include a clear reason based on observed behavior
-and should never be presented as a requirement.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Everyday Cash-Focused > Potential Recommendation Context
-
-Depending on current ownership and behavior, rule-based recommendations
-may include:
-
-- Payment Card.
-- Savings Account.
-- Automatic Payment Setup.
-
-A recommendation should include a clear reason based on observed behavior
-and should never be presented as a requirement.",270,39
-segment_profiles_011_181eda202326,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Mature Transfer-Focused > Description,11,1,"Customers in the Mature Transfer-Focused segment demonstrate established
-account relationships and relatively strong use of incoming or outgoing
-bank transfers.
-
-Their activity is more transfer-oriented than cash-oriented.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Mature Transfer-Focused > Description
-
-Customers in the Mature Transfer-Focused segment demonstrate established
-account relationships and relatively strong use of incoming or outgoing
-bank transfers.
-
-Their activity is more transfer-oriented than cash-oriented.",222,27
-segment_profiles_012_b80d7cc226c7,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Mature Transfer-Focused > Common Characteristics,12,1,"- Established account tenure.
-- Frequent incoming or outgoing transfers.
-- Regular movement of funds between accounts.
-- Moderate or strong transaction activity.
-- Use of payment orders or recurring transfers.
-- Stable and mature banking relationships.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Mature Transfer-Focused > Common Characteristics
-
-- Established account tenure.
-- Frequent incoming or outgoing transfers.
-- Regular movement of funds between accounts.
-- Moderate or strong transaction activity.
-- Use of payment orders or recurring transfers.
-- Stable and mature banking relationships.",252,37
-segment_profiles_013_fd0b5c4b18d0,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Mature Transfer-Focused > Business Interpretation,13,1,"This segment can support analysis of customers who rely on bank transfers,
-scheduled payments, or account-to-account movement.
-
-It may help identify opportunities to improve payment automation, savings
-management, or related account services.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Mature Transfer-Focused > Business Interpretation
-
-This segment can support analysis of customers who rely on bank transfers,
-scheduled payments, or account-to-account movement.
-
-It may help identify opportunities to improve payment automation, savings
-management, or related account services.",242,32
-segment_profiles_014_03c583f675ba,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Mature Transfer-Focused > Potential Recommendation Context,14,1,"Depending on existing services and customer behavior, recommendations may
-include:
-
-- Automatic Payment Setup.
-- Savings Account.
-- Payment Card.
-- Personal Loan Consultation.
-
-The recommendation engine should only suggest products supported by
-documented rules.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Mature Transfer-Focused > Potential Recommendation Context
-
-Depending on existing services and customer behavior, recommendations may
-include:
-
-- Automatic Payment Setup.
-- Savings Account.
-- Payment Card.
-- Personal Loan Consultation.
-
-The recommendation engine should only suggest products supported by
-documented rules.",262,35
-segment_profiles_015_54c5efef80cc,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > High-Flow Financially Volatile > Description,15,1,"Customers in the High-Flow Financially Volatile segment demonstrate high
-movement of money combined with greater balance variability or negative
-balance activity.
-
-High transaction volume does not necessarily mean that a customer has a
-high or stable account balance.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > High-Flow Financially Volatile > Description
-
-Customers in the High-Flow Financially Volatile segment demonstrate high
-movement of money combined with greater balance variability or negative
-balance activity.
-
-High transaction volume does not necessarily mean that a customer has a
-high or stable account balance.",267,38
-segment_profiles_016_f8d6566e5c07,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > High-Flow Financially Volatile > Common Characteristics,16,1,"- High total transaction volume.
-- Strong inflow and outflow of funds.
-- Greater balance fluctuation.
-- Possible negative-balance activity.
-- High financial movement relative to the segment size.
-- Potential need for cash-flow management support.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > High-Flow Financially Volatile > Common Characteristics
-
-- High total transaction volume.
-- Strong inflow and outflow of funds.
-- Greater balance fluctuation.
-- Possible negative-balance activity.
-- High financial movement relative to the segment size.
-- Potential need for cash-flow management support.",246,36
-segment_profiles_017_d8099a31aaeb,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > High-Flow Financially Volatile > Business Interpretation,17,1,"This segment is useful for understanding customers with substantial
-financial activity but less balance stability.
-
-The segment must not be interpreted as proof of financial distress,
-default risk, fraud, or credit risk. The clustering model was not designed
-to make those predictions.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > High-Flow Financially Volatile > Business Interpretation
-
-This segment is useful for understanding customers with substantial
-financial activity but less balance stability.
-
-The segment must not be interpreted as proof of financial distress,
-default risk, fraud, or credit risk. The clustering model was not designed
-to make those predictions.",285,42
-segment_profiles_018_720e56d94506,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > High-Flow Financially Volatile > Potential Recommendation Context,18,1,"Depending on documented rule conditions, recommendations may include:
-
-- Overdraft Protection.
-- Savings Account.
-- Automatic Payment Setup.
-- Personal Loan Consultation.
-
-Any consultation recommendation must remain informational and must not
-imply approval.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > High-Flow Financially Volatile > Potential Recommendation Context
-
-Depending on documented rule conditions, recommendations may include:
-
-- Overdraft Protection.
-- Savings Account.
-- Automatic Payment Setup.
-- Personal Loan Consultation.
-
-Any consultation recommendation must remain informational and must not
-imply approval.",258,33
-segment_profiles_019_6ffad33f1e34,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Low-Engagement Dormant > Description,19,1,"Customers in the Low-Engagement Dormant segment demonstrate limited recent
-activity, low transaction frequency, or a longer period since their most
-recent transaction.
-
-These customers may have reduced their account usage, but the dataset does
-not provide the reason for that behavior.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Low-Engagement Dormant > Description
-
-Customers in the Low-Engagement Dormant segment demonstrate limited recent
-activity, low transaction frequency, or a longer period since their most
-recent transaction.
-
-These customers may have reduced their account usage, but the dataset does
-not provide the reason for that behavior.",285,41
-segment_profiles_020_937457b6e0ee,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Low-Engagement Dormant > Common Characteristics,20,1,"- High number of days since the last transaction.
-- Low transaction frequency.
-- Lower transaction volume.
-- Limited product ownership.
-- Reduced recent account engagement.
-- Possible inactive or dormant account behavior.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Low-Engagement Dormant > Common Characteristics
-
-- High number of days since the last transaction.
-- Low transaction frequency.
-- Lower transaction volume.
-- Limited product ownership.
-- Reduced recent account engagement.
-- Possible inactive or dormant account behavior.",221,33
-segment_profiles_021_d87d78950900,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Low-Engagement Dormant > Business Interpretation,21,1,"This segment can support customer-engagement analysis and the development
-of appropriate re-engagement or account-review strategies.
-
-A customer may be inactive for many reasons. The segment should not assume
-dissatisfaction, financial difficulty, or intent to close the account.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Low-Engagement Dormant > Business Interpretation
-
-This segment can support customer-engagement analysis and the development
-of appropriate re-engagement or account-review strategies.
-
-A customer may be inactive for many reasons. The segment should not assume
-dissatisfaction, financial difficulty, or intent to close the account.",279,37
-segment_profiles_022_556c62da8bc9,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Low-Engagement Dormant > Potential Recommendation Context,22,1,"Depending on documented rules, recommendations may include:
-
-- Account Re-Engagement Review.
-- Payment Card.
-- Savings Account.
-- Automatic Payment Setup.
-
-Communication should be helpful and non-intrusive.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Low-Engagement Dormant > Potential Recommendation Context
-
-Depending on documented rules, recommendations may include:
-
-- Account Re-Engagement Review.
-- Payment Card.
-- Savings Account.
-- Automatic Payment Setup.
-
-Communication should be helpful and non-intrusive.",206,27
-segment_profiles_023_454ff827249d,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Segment Comparison Guidance,23,1,"The five segments should be compared using aggregated measures such as:
-
-- Customer count.
-- Portfolio percentage.
-- Average balance.
-- Latest balance.
-- Average transaction count.
-- Total transaction volume.
-- Days since the last transaction.
-- Card adoption rate.
-- Loan adoption rate.
-- Average banking-product count.
-- Cash, card, and transfer activity.
-
-Segment-level averages describe groups. They should not be treated as exact
-descriptions of every customer assigned to a segment.","Document: Customer Segment Profiles
-Section: Customer Segment Profiles > Segment Comparison Guidance
-
-The five segments should be compared using aggregated measures such as:
-
-- Customer count.
-- Portfolio percentage.
-- Average balance.
-- Latest balance.
-- Average transaction count.
-- Total transaction volume.
-- Days since the last transaction.
-- Card adoption rate.
-- Loan adoption rate.
-- Average banking-product count.
-- Cash, card, and transfer activity.
-
-Segment-level averages describe groups. They should not be treated as exact
-descriptions of every customer assigned to a segment.",488,74
-segment_profiles_024_ad50935c4825,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Responsible Use,24,1,"The segmentation output is intended for:
-
-- Portfolio analysis.
-- Customer-behavior exploration.
-- Marketing-strategy demonstrations.
-- Product-recommendation demonstrations.
-- Educational and portfolio purposes.
-
-The segmentation output must not be used for:
-
-- Loan approval or rejection.
-- Credit-limit decisions.
-- Product eligibility decisions.
-- Pricing decisions.
-- Adverse actions.
-- Fraud accusations.
-- Claims about protected characteristics.
-- Predictions of individual customer behavior.
-
-Every AI-generated explanation must distinguish between observed historical
-patterns, segment-level summaries, and individual customer facts.","Document: Customer Segment Profiles
+| Regular Active | 2,975 | 66.11% |
+| Older Transfer Users | 1,342 | 29.82% |
+| Low Activity | 183 | 4.07% |",166,34
+segment_profiles_003_f09616a1b93f,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Regular Active > Description,3,1,"Active customers, mainly using cash deposits and outgoing transfers.","Document: Customer Segment Profiles
+Section: Customer Segment Profiles > Regular Active > Description
+
+Active customers, mainly using cash deposits and outgoing transfers.",68,9
+segment_profiles_004_3e6e01a1d689,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Regular Active > Average Values,4,1,"- Average age: 38.8
+- Days since last transaction: 0
+- Monthly transactions: 6.00
+- Average balance (CZK): 43,562
+- Average transaction amount (CZK): 7,449
+- Card ownership: 28.13%
+- Loan ownership: 21.24%","Document: Customer Segment Profiles
+Section: Customer Segment Profiles > Regular Active > Average Values
+
+- Average age: 38.8
+- Days since last transaction: 0
+- Monthly transactions: 6.00
+- Average balance (CZK): 43,562
+- Average transaction amount (CZK): 7,449
+- Card ownership: 28.13%
+- Loan ownership: 21.24%",205,33
+segment_profiles_005_a13f739227a7,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Regular Active > Limits,5,1,This is a broad group with mixed balances. Do not treat its customers as alike.,"Document: Customer Segment Profiles
+Section: Customer Segment Profiles > Regular Active > Limits
+
+This is a broad group with mixed balances. Do not treat its customers as alike.",79,15
+segment_profiles_006_25cdbe15ffbb,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Older Transfer Users > Description,6,1,"Older customers on average, with frequent incoming and outgoing transfers and smaller transaction amounts.","Document: Customer Segment Profiles
+Section: Customer Segment Profiles > Older Transfer Users > Description
+
+Older customers on average, with frequent incoming and outgoing transfers and smaller transaction amounts.",106,14
+segment_profiles_007_b457bda6ace1,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Older Transfer Users > Average Values,7,1,"- Average age: 56.9
+- Days since last transaction: 0
+- Monthly transactions: 4.97
+- Average balance (CZK): 22,161
+- Average transaction amount (CZK): 2,075
+- Card ownership: 2.01%
+- Loan ownership: 2.91%","Document: Customer Segment Profiles
+Section: Customer Segment Profiles > Older Transfer Users > Average Values
+
+- Average age: 56.9
+- Days since last transaction: 0
+- Monthly transactions: 4.97
+- Average balance (CZK): 22,161
+- Average transaction amount (CZK): 2,075
+- Card ownership: 2.01%
+- Loan ownership: 2.91%",203,33
+segment_profiles_008_7b17c72cc362,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Older Transfer Users > Limits,8,1,Age strongly separates this group. Do not use it to decide who gets a financial product.,"Document: Customer Segment Profiles
+Section: Customer Segment Profiles > Older Transfer Users > Limits
+
+Age strongly separates this group. Do not use it to decide who gets a financial product.",88,16
+segment_profiles_009_c24b012f6413,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Low Activity > Description,9,1,Customers with fewer transactions and a longer time since their last transaction.,"Document: Customer Segment Profiles
+Section: Customer Segment Profiles > Low Activity > Description
+
+Customers with fewer transactions and a longer time since their last transaction.",81,12
+segment_profiles_010_4d91d328c0e6,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Low Activity > Average Values,10,1,"- Average age: 36.3
+- Days since last transaction: 63.9
+- Monthly transactions: 2.79
+- Average balance (CZK): 30,974
+- Average transaction amount (CZK): 5,269
+- Card ownership: 15.30%
+- Loan ownership: 6.01%","Document: Customer Segment Profiles
+Section: Customer Segment Profiles > Low Activity > Average Values
+
+- Average age: 36.3
+- Days since last transaction: 63.9
+- Monthly transactions: 2.79
+- Average balance (CZK): 30,974
+- Average transaction amount (CZK): 5,269
+- Card ownership: 15.30%
+- Loan ownership: 6.01%",207,33
+segment_profiles_011_c7dc854efabe,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Low Activity > Limits,11,1,The data does not show why activity is low.,"Document: Customer Segment Profiles
+Section: Customer Segment Profiles > Low Activity > Limits
+
+The data does not show why activity is low.",43,9
+segment_profiles_012_9c19b5ba303b,segment_profiles.md,Customer Segment Profiles,Customer Segment Profiles > Responsible Use,12,1,"Segment averages describe groups, not every customer in them.","Document: Customer Segment Profiles
 Section: Customer Segment Profiles > Responsible Use
 
-The segmentation output is intended for:
-
-- Portfolio analysis.
-- Customer-behavior exploration.
-- Marketing-strategy demonstrations.
-- Product-recommendation demonstrations.
-- Educational and portfolio purposes.
-
-The segmentation output must not be used for:
-
-- Loan approval or rejection.
-- Credit-limit decisions.
-- Product eligibility decisions.
-- Pricing decisions.
-- Adverse actions.
-- Fraud accusations.
-- Claims about protected characteristics.
-- Predictions of individual customer behavior.
-
-Every AI-generated explanation must distinguish between observed historical
-patterns, segment-level summaries, and individual customer facts.",642,78
+Segment averages describe groups, not every customer in them.",61,9

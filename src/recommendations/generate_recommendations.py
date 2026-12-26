@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from sqlalchemy import URL, create_engine
 
 
-RECOMMENDATION_VERSION = "rules_v1"
+RECOMMENDATION_VERSION = "rules_v3"
 
 
 def create_database_engine():
@@ -101,9 +101,6 @@ def generate_recommendations(customer_data):
             if customer["average_monthly_transaction_count"] >= 5:
                 score += 10
 
-            if customer["segment_name"] == "High-Value Multi-Product":
-                score += 10
-
             add_recommendation(
                 "Payment Card",
                 score,
@@ -126,9 +123,6 @@ def generate_recommendations(customer_data):
             if customer["average_balance"] >= 30000:
                 score += 10
 
-            if customer["segment_name"] == "High-Value Multi-Product":
-                score += 10
-
             add_recommendation(
                 "Personal Loan Consultation",
                 score,
@@ -139,15 +133,12 @@ def generate_recommendations(customer_data):
                 ),
             )
 
-        # Recommend a savings product when cash flow and balances are positive.
+        # Recommend savings only when a sizeable balance is building up.
         if (
-            customer["net_cash_flow"] > 0
-            and customer["latest_balance"] > 0
+            customer["average_balance"] >= 30000
+            and customer["latest_balance"] > customer["average_balance"]
         ):
-            score = 55
-
-            if customer["average_balance"] >= 30000:
-                score += 15
+            score = 70
 
             if customer["net_cash_flow"] >= 50000:
                 score += 10
@@ -156,8 +147,9 @@ def generate_recommendations(customer_data):
                 "Savings Account",
                 score,
                 (
-                    "Positive cash flow and account balances indicate "
-                    "an opportunity to move available funds into savings."
+                    "The average balance is at least 30,000 and the latest "
+                    "balance is above the average balance, so savings may be "
+                    "worth reviewing."
                 ),
             )
 
@@ -291,7 +283,6 @@ def validate_recommendations(
 
     if any(
         [
-            missing_customers,
             duplicate_recommendations,
             invalid_scores,
             invalid_ranks,

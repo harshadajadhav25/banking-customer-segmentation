@@ -17,27 +17,27 @@ dataset_snapshot as (
 
 latest_account_balance as (
 
-    select
-        account_id,
-        balance_after_transaction as latest_balance
-
+    -- The source has no transaction time. On the last day, pick the
+    -- balance closest to the account's total net cash flow.
+    select account_id, balance_after_transaction as latest_balance
     from (
-
         select
-            account_id,
-            balance_after_transaction,
-
+            t.account_id,
+            t.balance_after_transaction,
             row_number() over (
-                partition by account_id
+                partition by t.account_id
                 order by
-                    transaction_date desc,
-                    transaction_id desc
+                    t.transaction_date desc,
+                    abs(t.balance_after_transaction - totals.net_flow),
+                    t.transaction_id desc
             ) as row_number
-
-        from transactions
-
+        from transactions t
+        join (
+            select account_id, sum(signed_amount) as net_flow
+            from transactions
+            group by account_id
+        ) totals on totals.account_id = t.account_id
     ) ranked_transactions
-
     where row_number = 1
 
 ),

@@ -291,7 +291,7 @@ Every RAG-generated answer must identify the information sources used.
 Examples include:
 
 ```text
-Source: segment_profiles.md — Low-Engagement Dormant
+Source: segment_profiles.md — Low Activity
 Source: recommendation_rules.md — Savings Account
 Source: model_card.md — Final Model Selection
 Source: Customer 360 record — Customer 16

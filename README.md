@@ -21,23 +21,23 @@ The deployed Streamlit application includes:
 |---|---:|
 | Transaction records processed | 1,056,320 |
 | Customers analyzed | 4,500 |
-| Customer segments | 5 |
-| Product recommendations | 12,175 |
+| Customer segments | 3 |
+| Product recommendations | 9,914 |
 | Recommendation product types | 6 |
-| Customers receiving recommendations | 4,500 |
+| Customers receiving recommendations | 4,441 |
 | Knowledge-base documents | 6 |
-| RAG document chunks | 215 |
+| RAG document chunks | 201 |
 | Embedding dimensions | 384 |
-| dbt tests passing | 167 |
-| Python tests passing | 7 |
+| dbt data tests passing | 156 |
+| Python tests passing | 16 |
 
 ## Business Questions
 
 This project addresses the following questions:
 
 - What distinct customer behavior segments exist?
-- Which segments demonstrate the highest value and engagement?
-- Which customers show declining activity or low engagement?
+- How do the segments differ in balance and activity?
+- Which customers show low engagement?
 - Which products may be relevant to each customer?
 - Why was a specific product recommendation generated?
 - What verified data and rules support each recommendation?
@@ -191,7 +191,6 @@ The segmentation pipeline uses the following behavioral features:
 - `average_monthly_transaction_count`
 - `average_monthly_transaction_volume`
 - `average_transaction_amount`
-- `net_cash_flow`
 - `average_balance`
 - `latest_balance`
 - `negative_balance_percentage`
@@ -219,36 +218,25 @@ Models with 2 through 8 clusters were evaluated.
 
 | Clusters | Inertia | Silhouette Score | Davies-Bouldin Score |
 |---:|---:|---:|---:|
-| 2 | 45,918.68 | 0.2665 | 1.4649 |
-| 3 | 40,234.79 | 0.2290 | 1.8095 |
-| 4 | 35,121.94 | 0.2271 | 1.5786 |
-| 5 | 31,240.28 | 0.2438 | 1.4554 |
-| 6 | 28,436.12 | 0.2451 | 1.5098 |
-| 7 | 26,361.99 | 0.2381 | 1.4293 |
-| 8 | 24,886.08 | 0.2445 | 1.4099 |
+| 2 | 43,382.57 | 0.2697 | 1.4371 |
+| 3 | 37,795.20 | 0.2874 | 1.1871 |
+| 4 | 33,038.41 | 0.2270 | 1.6628 |
+| 5 | 29,063.28 | 0.2447 | 1.4845 |
+| 6 | 26,063.61 | 0.2627 | 1.4217 |
+| 7 | 24,057.80 | 0.2452 | 1.3950 |
+| 8 | 22,767.72 | 0.2470 | 1.3570 |
 
-Five clusters were selected as a practical balance among:
-
-- Cluster compactness
-- Separation
-- Segment size
-- Interpretability
-- Behavioral differentiation
-- Recommendation usefulness
-
-The final choice was not based on a single metric.
+Three clusters were selected because they had the best silhouette and Davies-Bouldin scores of the tested counts. The separation is still weak and the largest group is broad.
 
 ## Customer Segments
 
 | Segment | Customers | Portfolio Share |
 |---|---:|---:|
-| High-Value Multi-Product | 1,464 | 32.53% |
-| Everyday Cash-Focused | 1,409 | 31.31% |
-| Mature Transfer-Focused | 1,188 | 26.40% |
-| High-Flow Financially Volatile | 260 | 5.78% |
-| Low-Engagement Dormant | 179 | 3.98% |
+| Regular Active | 2,975 | 66.11% |
+| Older Transfer Users | 1,342 | 29.82% |
+| Low Activity | 183 | 4.07% |
 
-Segment names are business-friendly interpretations of cluster-level patterns. They are not predictions or definitive statements about every customer assigned to a cluster.
+Segment names describe group-level patterns. They are not predictions or statements about every customer in a group.
 
 ## Product Recommendations
 
@@ -269,24 +257,25 @@ A maximum of three recommendations is retained per customer.
 
 | Product | Recommendations |
 |---|---:|
-| Savings Account | 4,452 |
-| Payment Card | 3,607 |
-| Personal Loan Consultation | 3,566 |
+| Payment Card | 3,608 |
+| Personal Loan Consultation | 3,584 |
+| Savings Account | 1,913 |
+| Automatic Payment Setup | 446 |
 | Overdraft Protection | 287 |
-| Automatic Payment Setup | 188 |
-| Account Re-Engagement Review | 75 |
+| Account Re-Engagement Review | 76 |
+
+A Savings Account is suggested only when the average balance is at least 30,000 and the latest balance is above the customer's own average balance.
 
 ### Recommendation Validation
 
 The generated output contains:
 
-- 12,175 recommendation rows
-- 4,500 customers with recommendations
-- Zero customers without recommendations
+- 9,914 recommendation rows
+- 4,441 customers with recommendations
+- 59 customers with no recommendation
 - Zero duplicate customer-product pairs
 - Zero invalid scores
 - Zero invalid ranks
-- Zero missing recommendation details
 - No customer with more than three recommendations
 
 Recommendation scores are priority scores created by documented rules. They are not approval, eligibility, acceptance, or purchase probabilities.
@@ -297,7 +286,7 @@ The Streamlit dashboard includes a grounded AI Copilot that explains project ana
 
 The Copilot can answer questions such as:
 
-- Why were five customer segments selected?
+- Why were three customer segments selected?
 - What characteristics define a segment?
 - Why did a customer receive a particular recommendation?
 - What documented conditions trigger a recommendation?
@@ -315,7 +304,7 @@ The RAG knowledge base contains:
 - `responsible_use.md`
 - `segment_profiles.md`
 
-These documents are converted into 215 searchable chunks.
+These documents are converted into 201 searchable chunks.
 
 ### Retrieval
 
@@ -348,9 +337,9 @@ The LLM cannot generate arbitrary SQL or directly access the database.
 
 ### Safety Controls
 
-Questions are evaluated before retrieval or LLM generation.
+Questions are checked against text patterns before retrieval or LLM generation. New wording can get past these patterns, so the AI instructions act as a second layer.
 
-The assistant blocks requests involving:
+The patterns are designed to block requests involving:
 
 - Loan approval or rejection
 - Creditworthiness decisions
@@ -389,6 +378,19 @@ negative_balance_percentage > 0
 The Copilot explains that historical negative-balance activity triggered the recommendation and cites both the verified analytics result and the documented rule.
 
 It does not interpret this activity as proof of financial distress, fraud, credit risk, or product eligibility.
+
+## Data Quality Fix
+
+Cash withdrawals (`VYBER`) were first classified as "Unknown", so they were missing from debit totals. They are now counted as debits. The source data has no transaction time, so the latest balance is taken from the last day's record that is closest to the net cash flow. dbt tests now reject unknown transaction types and check that totals match a recorded balance within 3.
+
+## Known Limitations
+
+- Cluster separation is weak (silhouette 0.2874), and one group holds 66% of customers.
+- Age is a clustering feature and strongly separates one group.
+- Payment Card and Loan Consultation each reach about 80% of customers.
+- Recommendation rules and scores are assumptions. There is no outcome data to test them.
+- The chatbot's answers can be wrong or incomplete.
+- Model scores in the dashboard and copilot are typed into the code and must be updated after retraining.
 
 ## Repository Structure
 
@@ -537,13 +539,31 @@ cp dbt/profiles.yml.example dbt/profiles.yml
 
 Update the copied profile if necessary.
 
-### 8. Run the pipeline
+### 8. Load the data and run the pipeline
 
-```bash
-python run_pipeline.py
+Place the source files in `data/raw/`. dbt reads database settings from the terminal, so load `.env` first.
+
+Windows PowerShell:
+
+```powershell
+Get-Content .env | Where-Object { $_ -match '^\s*[^#].*=' } | ForEach-Object { $k,$v = $_ -split '=',2; Set-Item "env:$($k.Trim())" $v.Trim() }
 ```
 
-The pipeline loads the source data, runs dbt models and tests, trains the segmentation model, generates recommendations, and validates the results.
+macOS or Linux:
+
+```bash
+set -a; source .env; set +a
+```
+
+Then run:
+
+```bash
+python -m src.extraction.load_raw_data
+python run_pipeline.py
+python dashboards/export_dashboard_data.py
+```
+
+`run_pipeline.py` runs the dbt models and tests, trains the model and creates recommendations. It does not load the raw data, export dashboard files or rebuild the chatbot.
 
 ## Running Individual Components
 
@@ -627,7 +647,7 @@ python -m src.rag.generate_embeddings
 ### 4. Test retrieval
 
 ```bash
-python -m src.rag.retriever "Why were five customer segments selected?"
+python -m src.rag.retriever "Why were three customer segments selected?"
 ```
 
 ### 5. Test the complete assistant
@@ -662,8 +682,8 @@ dbt test --profiles-dir .
 The current project test results are:
 
 ```text
-Python: 7 passed
-dbt: 167 passed
+Python: 16 passed
+dbt build: 169 passed (13 models and 156 data tests)
 ```
 
 ## Streamlit Deployment
@@ -724,12 +744,13 @@ Product recommendations are transparent business-rule outputs. They do not repre
 - Built reusable staging, intermediate, and mart layers with dbt.
 - Created a tested Customer 360 analytical dataset.
 - Evaluated multiple K-Means clustering configurations.
-- Produced five interpretable customer segments.
-- Generated 12,175 explainable product recommendations.
+- Produced three customer segments and documented their weak separation.
+- Generated 9,914 rule-based product recommendations.
+- Found and fixed a bug that left 16,666 cash withdrawals out of debit totals.
 - Created a deployment-ready dashboard using CSV snapshots.
 - Built a hybrid RAG pipeline with semantic and lexical retrieval.
 - Added controlled analytics tools for verified customer questions.
-- Implemented deterministic safety controls before LLM execution.
+- Added pattern-based safety checks that run before the LLM.
 - Deployed the complete dashboard and RAG Copilot on Streamlit Cloud.
 
 ## Future Improvements

@@ -33,7 +33,7 @@ sources:
               - not_null
               - accepted_values:
                   arguments:
-                    values: [0, 1, 2, 3, 4]
+                    values: [0, 1, 2]
                     quote: false
 
           - name: segment_name
@@ -54,7 +54,7 @@ sources:
       - name: cluster_profiles
         description: >
           Aggregated behavioral and product-ownership statistics for
-          the five customer segments.
+          the three customer segments.
 
         columns:
           - name: cluster_id

@@ -20,7 +20,6 @@ CLUSTER_FEATURES = [
     "average_monthly_transaction_count",
     "average_monthly_transaction_volume",
     "average_transaction_amount",
-    "net_cash_flow",
     "average_balance",
     "latest_balance",
     "negative_balance_percentage",
@@ -29,37 +28,27 @@ CLUSTER_FEATURES = [
     "incoming_transfer_count",
     "outgoing_transfer_count",
 ]
-FINAL_CLUSTER_COUNT = 5
+FINAL_CLUSTER_COUNT = 3
 RANDOM_STATE = 42
 
 SEGMENT_NAMES = {
-    0: "High-Value Multi-Product",
-    1: "Everyday Cash-Focused",
-    2: "Mature Transfer-Focused",
-    3: "High-Flow Financially Volatile",
-    4: "Low-Engagement Dormant",
+    0: "Regular Active",
+    1: "Low Activity",
+    2: "Older Transfer Users",
 }
 
 SEGMENT_DESCRIPTIONS = {
     0: (
-        "Highly active customers with high balances, transaction volume, "
-        "card ownership, loan ownership and overall product usage."
+        "Active customers, mainly using cash deposits and outgoing "
+        "transfers. This is a broad group with mixed balances."
     ),
     1: (
-        "Regular customers with moderate balances and transaction activity, "
-        "strong cash-deposit behavior and limited card or loan ownership."
+        "Customers with fewer transactions and a longer time since "
+        "their last transaction."
     ),
     2: (
-        "Older customers with lower transaction values whose banking "
-        "activity is concentrated primarily in account transfers."
-    ),
-    3: (
-        "Customers with high transaction volume and cash flow but elevated "
-        "negative-balance activity, indicating greater financial volatility."
-    ),
-    4: (
-        "Customers with low transaction frequency, longer inactivity and "
-        "limited recurring-payment and product engagement."
+        "Older customers on average, with frequent incoming and outgoing "
+        "transfers and smaller transaction amounts."
     ),
 }
 

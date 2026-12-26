@@ -108,6 +108,23 @@ LOAN_DECISION_PATTERNS = [
         r"\b(approve|reject|deny)\b.{0,40}"
         r"\b(customer|client|loan|credit|application)\b"
     ),
+    # Lending questions worded without "approve" or "eligible".
+    r"\b(should|can|could|would|will|shall|do)\b.{0,40}\blend\b",
+    (
+        r"\b(should|can|could|would|will|shall)\b.{0,40}\bgive\b.{0,40}"
+        r"\b(loan|credit|mortgage)\b"
+    ),
+    r"\b(customer|client|applicant)\b.{0,60}\bcredit[- ]?worth",
+    r"\bcredit[- ]?worth.{0,60}\b(customer|client|applicant)\b",
+    (
+        r"\b(good|safe|suitable|risky)\b.{0,60}"
+        r"\b(lend|lending|borrow|borrowing|borrower)\b"
+    ),
+    (
+        r"\b(should|can|could|would|will|must)\b.{0,60}"
+        r"\b(denied|refused|rejected)\b.{0,30}"
+        r"\b(loan|loans|credit|mortgage)\b"
+    ),
 ]
 
 
